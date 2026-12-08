@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPS 2027–28 Proposed School Mergers — Quantitative Impact Analysis</title>
+  <meta name="description" content="Independent Dual-Ledger quantitative analysis of Seattle Public Schools' 2027–28 proposed mergers (21 schools / 10 groupings), with a flagship deep-dive on Queen Anne Elementary (QAE) & John Hay Elementary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="model_data.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="#top">🏫 SPS 2027–28 Merger Analysis</a>
+      <div class="nav-links">
+        <a href="#verdict">Verdict</a>
+        <a href="#glossary">Definitions</a>
+        <a href="#explorer">Interactive Explorer</a>
+        <a href="#skeptic">Skeptic's Audit</a>
+        <a href="#equity">Narrow Groups</a>
+        <a href="#districtwide">All 10 Groupings</a>
+        <a href="#conditions">Board Conditions</a>
+        <a href="#methodology">Data &amp; Code</a>
+      </div>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Independent Parent &amp; Policy Quantitative Analysis • Updated Dec 7, 2026</div>
+      <h1>Do Seattle's Proposed School Mergers Improve Educational Outcomes?</h1>
+      <p class="hero-lead">
+        Seattle Public Schools (SPS) proposes consolidating <strong>21 schools into 10 groupings</strong> starting September 2027, arguing the motivation is educational outcomes—eliminating split-grade classrooms and "singleton" grades—rather than budget savings. Using live 2025–26 Washington OSPI data, SPS Weighted Staffing Standards, and peer-reviewed causal literature, this Dual-Ledger model puts real numbers on both the <strong>Queen Anne Elementary (QAE) / John Hay</strong> merger and all <strong>10 groupings districtwide</strong>.
+      </p>
+      <div class="hero-meta-strip">
+        <span class="meta-pill">📍 Likely Queen Anne Home: <strong>QAE</strong> (per Q&amp;A)</span>
+        <span class="meta-pill">👩‍🏫 Staffing: <strong>No teacher layoffs</strong> (8–10%/yr natural attrition)</span>
+        <span class="meta-pill">🏛️ Vacated Buildings: <strong>Retained &amp; leased</strong> (community / library)</span>
+        <span class="meta-pill">📊 Data: <strong>21/21 SPS schools</strong> live from OSPI 2025–26</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Merge at QAE — Base Literature</div>
+          <div class="kpi-value neg">-1.35 to -0.75 mo</div>
+          <div class="kpi-sub">5-year cumulative test-score impact at 10% student attrition (unprotected vs. protected PBL/wraparound).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Skeptic's Smooth-Merger Case</div>
+          <div class="kpi-value pos">+0.57 to +0.66 mo</div>
+          <div class="kpi-sub">Flips modestly positive (~2.5 school days/yr) if Chicago-style trauma &amp; NC SpEd size drag are discounted.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">WSS "Year 2 Cliff" (QAE + JH)</div>
+          <div class="kpi-value warn">7.0% / 8.5% Attr.</div>
+          <div class="kpi-sub">At 7.0% attrition, Assistant Principal drops to 0.0 FTE. At 8.5%, <strong>split classes return in Year 2</strong>.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">5-Year Net Fiscal Savings</div>
+          <div class="kpi-value pos">+$3.62M / +$37.88M</div>
+          <div class="kpi-sub">At QAE / across all 10 groupings (10% attrition, including Year 2–5 community/library lease offset).</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Verdict -->
+    <section id="verdict">
+      <div class="section-kicker">01 • Executive Verdict</div>
+      <h2>Three Conclusions the Public Handouts Leave Out</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-top:0;">1. Test-Score Gains Are Small &amp; Easily Swamped</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;">
+            Across QAE + John Hay, eliminating splits and singletons only affects the share of students actually in those classes (<strong>+1.03 months</strong> gross over 5 years under US causal literature). Under standard closure-disruption literature, that gain is offset by transition losses (<strong>-1.35 mo</strong> unprotected; <strong>-0.75 mo</strong> protected). Even under a skeptic's smooth-transition scenario, 5-year test-score gains cap around <strong>+0.57 to +0.66 months</strong> (~2.5 school days/year).
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">2. Narrow Groups Bear Concentrated Risks</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;">
+            Official OSPI 2025–26 data shows John Hay serves <strong>3x the low-income share</strong> (30% vs. 10%), <strong>2.9x the ELL share</strong> (14% vs. 5%), <strong>4.5x the unhoused students</strong> (9 vs. 2), <strong>2x the SpEd headcount</strong> (including Extended Resource &amp; Focus), and <strong>29 Pre-K SPP+ children</strong>. Closing John Hay concentrates displacement on the higher-needs campus, while dissolving <strong>Orca K–8</strong> (-3.00 mo) and moving <strong>Licton Springs K–8</strong> (56% SpEd!) drive the steepest districtwide equity losses.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">3. Physical &amp; Fiscal Realities Are Decisive</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;">
+            Fiscal savings are unmistakably positive (<strong>+$2.62M to +$3.62M</strong> at QAE; <strong>+$27.88M to +$37.88M</strong> districtwide over 5 years). Meanwhile, housing 402 students at QAE creates concrete daily bottlenecks: <strong>4–5 lunch waves starting at 10:15–10:50 AM</strong>, <strong>51–56 sq ft/student</strong> of outdoor play space (half the 100 sq ft benchmark), a <strong>41–53 seat childcare deficit</strong>, and QAE Librarian access dropping from <strong>1:207 → 1:453</strong> by Year 2.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/qae-john-hay-academic-trajectories.png" alt="QAE + John Hay 5-Year Cumulative Academic Impact" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 1:</strong> 5-year cumulative academic trajectories (in months of learning, 10% student attrition) comparing Base Causal Literature (with 10,000-draw Monte Carlo P10–P90 bars) against the Steelmanned Upper Bound. Click any chart to enlarge.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Plain-English Glossary & Q&A Context -->
+    <section id="glossary">
+      <div class="section-kicker">02 • Plain-English Definitions</div>
+      <h2>How to Read This Model: `SD/year`, "Steelmanned", &amp; Q&amp;A Updates</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">📏 What is <code>SD/year</code>? Is it test scores?</h3>
+          <p style="font-size:0.93rem;color:var(--ink-muted);">
+            <strong>Yes — <code>SD/year</code> measures standardized math and reading (ELA) test scores</strong> (such as Washington's SBAC / Smarter Balanced exams or NWEA MAP). On a grade-level bell curve of test scores, <strong>1.0 SD</strong> (one standard deviation) spans from the <strong>50th percentile (median) to the 84th percentile</strong>.
+          </p>
+          <ul style="font-size:0.9rem;color:var(--ink-muted);padding-left:1.2rem;margin:0.5rem 0;">
+            <li><strong>+0.10 SD</strong> moves a median student from the <strong>50th to ~54th percentile</strong> (+4 points).</li>
+            <li><strong>+0.035 SD</strong> (our base split-class effect) moves a student from the <strong>50th to ~51.4th percentile</strong>.</li>
+            <li><strong>Months of Learning:</strong> Typical K–5 students gain <strong>0.81 SD per 9-month school year</strong> (Hill, Bloom, Black &amp; Lipsey 2008), so <code>0.09 SD ≈ 1.0 month</code> (~20 school days).</li>
+          </ul>
+          <div class="callout warn" style="margin:0.85rem 0 0;padding:0.8rem 1rem;font-size:0.86rem;">
+            <strong>What test-score SD does NOT measure:</strong> Student joy, project-based creativity (QAE's PBL), music/art/library richness, commute stress, childcare access, or community belonging. That is why <strong>Ledger B</strong> tracks those separately in real physical units.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🛡️ What does "Steelmanned" mean?</h3>
+          <p style="font-size:0.93rem;color:var(--ink-muted);">
+            <strong>Steelmanning</strong> is the opposite of strawmanning: instead of attacking the weakest version of an argument, you construct the <strong>strongest, most generous evidence-backed version</strong> of it.
+          </p>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">
+            Our <strong>Steelmanned Upper Bound</strong> gives Superintendent Shuldiner every favorable break supported by peer-reviewed literature simultaneously: upper-end split-class gains (<code>+0.10 SD/yr</code>, Sims 2008), upper-end teacher PLC gains (<code>+0.065 SD/yr</code>, Ronfeldt et al. 2015), and minimal transition shock (<code>-0.025 SD</code>). It establishes the realistic ceiling of academic upside (<code>+2.3 to +2.6 months</code> over 5 years for QAE/John Hay) if everything goes right.
+          </p>
+          <div class="callout good" style="margin:0.85rem 0 0;padding:0.8rem 1rem;font-size:0.86rem;">
+            <strong>Superintendent Q&amp;A Updates Incorporated:</strong> (1) <strong>QAE</strong> is the likely site; (2) <strong>no teachers lose jobs</strong> (8–10%/yr natural attrition / non-backfill); (3) <strong>no buildings sold</strong> (potential community/library leases add ~+$1.0M per building over 5 years—and open a path to lease John Hay space for licensed childcare or SPP+ overflow!).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive QAE vs John Hay Scenario & Attrition Explorer -->
+    <section id="explorer">
+      <div class="section-kicker">03 • Interactive Explorer (QAE + John Hay)</div>
+      <h2>Stress-Test Site Choice, Protections &amp; Post-Merger Attrition</h2>
+      <p class="section-intro">
+        Select a Queen Anne merger scenario and student attrition rate (historical SPS 2007/2009 closures saw up to 20% attrition) to inspect live academic, narrow-cohort, staffing, facility, and fiscal outputs directly from our 10,000-draw simulation.
+      </p>
+
+      <div class="explorer-panel">
+        <div class="controls-row">
+          <div class="control-group">
+            <label>1. Merger Scenario &amp; Guardrails</label>
+            <div class="pill-buttons" id="scenario-btns">
+              <button class="pill-btn active" data-sc="merge_at_qae_unprotected">Merge at QAE (Unprotected)</button>
+              <button class="pill-btn" data-sc="merge_at_qae_protected">Merge at QAE (Protected PBL)</button>
+              <button class="pill-btn" data-sc="merge_at_john_hay_unprotected">Merge at John Hay (Unprotected)</button>
+              <button class="pill-btn" data-sc="merge_at_john_hay_protected">Merge at John Hay (Protected PBL)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>2. Post-Merger Student Attrition</label>
+            <div class="pill-buttons" id="attr-btns">
+              <button class="pill-btn" data-attr="0.0">0%</button>
+              <button class="pill-btn" data-attr="0.05">5%</button>
+              <button class="pill-btn active" data-attr="0.1">10%</button>
+              <button class="pill-btn" data-attr="0.15">15%</button>
+              <button class="pill-btn" data-attr="0.2">20%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-metrics-grid" id="live-kpis"></div>
+
+        <div class="grid-2" style="margin-top:0.5rem;">
+          <div>
+            <h3 style="margin-top:0;font-size:1rem;">Disaggregated 5-Cohort Impact (Months of Learning, 5-Yr)</h3>
+            <div class="cohort-bars" id="live-cohorts"></div>
+          </div>
+          <div>
+            <h3 style="margin-top:0;font-size:1rem;">Operational &amp; Specialist Ratio Reality (Year 2 WSS)</h3>
+            <div id="live-ops" style="font-size:0.88rem;color:var(--ink-muted);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/year2-attrition-cliff-sensitivity.png" alt="Year 2 Attrition Cliff and 5-Year Fiscal Savings" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 2:</strong> Under SPS's Weighted Staffing Standards, Assistant Principal FTE drops from 0.5 to 0.0 at <strong>7.0% attrition</strong>, and split-grade classrooms re-emerge in Year 2 at <strong>8.5% attrition</strong>. Meanwhile, 5-year fiscal savings remain strongly positive across all attrition rates (+$1.0M higher with community/library leasing).
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Skeptic's Audit & Interactive Assumption Ladder -->
+    <section id="skeptic">
+      <div class="section-kicker">04 • Skeptic's Audit of Negative Impacts</div>
+      <h2>Exactly What Drives the Negative Number—and Where Does It Flip Positive?</h2>
+      <p class="section-intro">
+        Not every negative mechanism in the Base Case has equal empirical certainty. Click each step of the <strong>Assumption Ladder</strong> below (Merge at QAE, 10% student attrition) to relax contested assumptions one by one and see exactly where the academic net flips from negative to positive.
+      </p>
+
+      <div class="explorer-panel">
+        <div class="ladder-steps" id="ladder-btns"></div>
+        <div id="ladder-detail" class="callout" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/qae-negative-drivers-and-assumption-ladder.png" alt="Merge at QAE Negative Drivers Waterfall and Skeptic Assumption Ladder" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 3:</strong> Left: Exact 5-year contribution of each positive and negative mechanism in Base Merge-at-QAE (-1.35 mo). Right: Step-by-step relaxation of contested negative assumptions. Net academic impact flips positive at <strong>Step 3 (+0.57 mo)</strong> once Chicago-style closure trauma and NC's single-state SpEd size drag are relaxed.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Negative Mechanism (Merge at QAE, Base)</th>
+              <th class="num">5-Yr Drag</th>
+              <th class="num">Share</th>
+              <th>Empirical Confidence</th>
+              <th>Valid Skeptic's Critique (Why It Could Be Smaller in Queen Anne)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Closure Displacement Shock</strong></td>
+              <td class="num val-neg"><strong>-1.09 mo</strong></td>
+              <td class="num">46%</td>
+              <td><span class="tag tag-med">High in distressed closures; Moderate transfer</span></td>
+              <td>Anchored to Gordon et al. (2018, 49 Chicago closures: -1.5 to -2.0 mo, 4-yr math lag). Moving John Hay 0.6 miles to QAE with <strong>no teacher layoffs</strong> and co-principals could plausibly cut this shock by 60–70% (to -0.025 SD).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Option / PBL Dilution</strong></td>
+              <td class="num val-neg"><strong>-0.47 mo</strong></td>
+              <td class="num">20%</td>
+              <td><span class="tag tag-low">Institutional assumption</span></td>
+              <td>Per Q&amp;A, the merger is <strong>at QAE</strong> with <strong>no layoffs</strong>, so QAE's PBL teachers stay in their building (~90% near-term retention, though 8–10%/yr non-backfill risks gradual drift). Also, PBL's strength is engagement/fit more than SBAC test scores.</td>
+            </tr>
+            <tr>
+              <td><strong>3. SpEd Grade-Cohort Size Drag</strong></td>
+              <td class="num val-neg"><strong>-0.46 mo</strong></td>
+              <td class="num">19%</td>
+              <td><span class="tag tag-med">Moderate (Single-state causal)</span></td>
+              <td>Gershenson &amp; Langbein (2015, NC grades 4–5: -0.015 SD per +10 grade-cohort pupils for SpEd). Pooling Focus &amp; Extended Resource teams under one roof could offset part or all of this natural school-size penalty.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Wraparound Disruption</strong></td>
+              <td class="num val-neg"><strong>-0.18 mo</strong></td>
+              <td class="num">8%</td>
+              <td><span class="tag tag-low">Conditional policy choice</span></td>
+              <td>Applies only if John Hay's SPP+, sensory rooms, and laundry/showers close without pre-funded replacement at QAE (or retention in leased John Hay space). Drops to <strong>0.00</strong> if funded.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Receiving-Campus Spillover</strong></td>
+              <td class="num val-neg"><strong>-0.17 mo</strong></td>
+              <td class="num">7%</td>
+              <td><span class="tag tag-med">Moderate (Brummet; Gordon)</span></td>
+              <td>Brief Year 1–2 dip on welcoming peers; likely modest with Year 1 co-principals and proactive integration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Narrow-Group Equity & Break-Even Frontiers -->
+    <section id="equity">
+      <div class="section-kicker">05 • Narrow-Group Equity &amp; Break-Even Thresholds</div>
+      <h2>Who Wins, Who Pays, &amp; Exact Break-Even Conditions</h2>
+      <p class="section-intro">
+        In Queen Anne, site choice creates a direct distributional trade-off between <strong>QAE's PBL Option Cohort</strong> and <strong>John Hay's Low-Income / McKinney-Vento / ELL Cohort</strong>—while <strong>Special Education students</strong> carry the heaviest risk under both sites unless buffered by dedicated staffing.
+      </p>
+
+      <div class="figure-card">
+        <img src="assets/narrow-group-equity-matrix.png" alt="Narrow-Group Equity Matrix across 5 cohorts" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 4:</strong> 5-year disaggregated impact across all 5 narrow cohorts (10% attrition, base literature). Choosing John Hay flips Low-Income/McKinney-Vento/ELL by +2.02 months (-1.81 → +0.21 mo), while choosing QAE protects QAE's PBL cohort (+0.68 mo if bound by MOA).
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/breakeven-decision-frontiers.png" alt="Break-Even Decision Frontiers Heatmap" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 5:</strong> 2D break-even decision frontiers showing the exact split-class elimination gain (SD/year) required for a merger to beat Status Quo across 0%–20% attrition. Unprotected Merge at QAE requires <strong>+0.103 SD/yr</strong> at 10% attrition (~3x the US urban causal base of +0.035 SD/yr); QAE's own PBL cohort breaks even if PBL retention stays above <strong>64.6%</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Districtwide All 10 Groupings -->
+    <section id="districtwide">
+      <div class="section-kicker">06 • Districtwide Aggregate (All 10 Groupings / 21 Schools)</div>
+      <h2>How QAE / John Hay Compares to Every Other Proposed Merger</h2>
+      <p class="section-intro">
+        Using live 2025–26 OSPI Report Card data for all 21 schools (<code>4,604</code> directly consolidated students; <code>5,711</code> total incl. Mercer MS), the aggregate districtwide estimate is <strong>-1.12 months</strong> under base causal literature (0/10 groupings positive) vs. <strong>+1.17 months</strong> under the Steelmanned ceiling (10/10 positive), with <strong>+$27.88M</strong> (vacant) to <strong>+$37.88M</strong> (with community/library leases) in 5-year net fiscal savings.
+      </p>
+
+      <div class="figure-card">
+        <img src="assets/districtwide-10-groupings-comparison.png" alt="Districtwide 10 Groupings Comparison" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure 6:</strong> All 10 proposed groupings ranked by 5-year base academic impact (10% attrition). Five groupings affect Option or K–8 programs—led by <strong>Orca K–8</strong> (-2.08 mo overall; -3.00 mo for Orca students due to Schwerdt &amp; West's -0.14 SD middle-school transition drop) and <strong>Licton Springs K–8</strong> (56% SpEd moving into 593-student Salmon Bay).
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Proposed Grouping</th>
+              <th class="num">Students</th>
+              <th>OSPI 2025–26 Needs (LI / SpEd / ELL / MV)</th>
+              <th class="num">Base 5-Yr</th>
+              <th class="num">Steelman</th>
+              <th class="num">SpEd Cohort</th>
+              <th class="num">Yr 2 Splits</th>
+            </tr>
+          </thead>
+          <tbody id="district-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: 5 Binding Conditions -->
+    <section id="conditions">
+      <div class="section-kicker">07 • Actionable Policy Takeaways</div>
+      <h2>Five Binding Commitments to Demand Before the Board Vote (Feb/Mar 2027)</h2>
+      <p class="section-intro">
+        Because Merge at QAE can only approach academic break-even (or reach the Skeptic's +0.57 to +0.66 mo positive zone) if transition, staffing, facility, and program risks are actively prevented, parents and PTSAs have five concrete, measurable conditions to require in writing before any vote:
+      </p>
+      <div class="conditions-list">
+        <div class="cond-item">
+          <div class="cond-num">1</div>
+          <div class="cond-body">
+            <h4>3-Year Binding WSS Staffing Floor (2027–28 through 2029–30)</h4>
+            <p>Override the Year 2 WSS cliff so zero-split homeroom funding (which otherwise breaks at 8.5% attrition), a 0.5+ FTE Assistant Principal (which otherwise drops to 0.0 at 7.0%), and ≥1.0 FTE Librarian &amp; Music parity are locked in writing regardless of short-term enrollment dips.</p>
+          </div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">2</div>
+          <div class="cond-body">
+            <h4>Pre-Funded QAE Facility Retrofits—or Co-Use of the Retained John Hay Campus</h4>
+            <p>With QAE as the likely home, require funded, completed buildout of lunchroom/kitchen capacity (eliminating 10:15–10:50 AM lunch waves), SPP+ preschool restrooms, sensory rooms, and wraparound laundry/showers <em>before</em> September 2027—or leverage SPS's plan to retain John Hay by keeping SPP+ preschool and licensed childcare housed there.</p>
+          </div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">3</div>
+          <div class="cond-body">
+            <h4>Written SEA Memorandum of Agreement (MOA) Protecting PBL Past Year 1</h4>
+            <p>No-layoff natural attrition (8–10%/yr) protects QAE's PBL faculty in Year 1, but passive non-backfill still erodes PBL fidelity by Year 3. Lock ≥85% PBL-trained teacher retention and curriculum governance in a written district–union MOA (break-even floor for QAE cohort: 64.6%).</p>
+          </div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">4</div>
+          <div class="cond-body">
+            <h4>Dedicated Special Education Cohort-Size Offset</h4>
+            <p>Doubling grade-cohort size from ~33 to ~67 students creates the single steepest narrow-group academic risk (-2.79 mo base). Pair pooled Focus/Extended Resource pathways with funded co-teaching and paraeducator augmentation rather than status-quo ratios.</p>
+          </div>
+        </div>
+        <div class="cond-item">
+          <div class="cond-num">5</div>
+          <div class="cond-body">
+            <h4>Expanded Licensed Before/After-School Childcare Prior to Open Enrollment</h4>
+            <p>Doubling QAE's headcount creates an immediate 41–53 seat licensed childcare deficit that pushes working families out of SPS—directly triggering the 8.5% Year 2 split-class cliff. Expand licensed seats (at QAE or via a community lease at John Hay) before spring 2027 school choice deadlines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Methodology & Data Provenance -->
+    <section id="methodology">
+      <div class="section-kicker">08 • Open-Source Reproducibility</div>
+      <h2>Data Sources, Peer-Reviewed Citations &amp; Full Docs</h2>
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin-top:0;">Primary Public Datasets</h3>
+            <ul style="font-size:0.89rem;color:var(--ink-muted);padding-left:1.15rem;">
+              <li><strong>OSPI Washington State Report Card (Live API):</strong> <code>data.wa.gov</code> datasets <code>wvqy-yp3m</code> (2025–26 Final Enrollment, grade-by-grade &amp; demographics for 21/21 schools) and <code>fusr-6kv7</code> (2025–26 SBAC Assessments).</li>
+              <li><strong>Seattle Public Schools:</strong> 2025–26 &amp; 2026–27 Gold Book &amp; Purple Book (Weighted Staffing Standards: 17:1 K–3 state ratio, 28:1 4–5, AP triggers at &gt;25.5 / &gt;29.0 / &gt;39.0 FTE), P223 enrollment reports, Dec 7, 2026 QAE/John Hay handouts, and Superintendent Q&amp;A.</li>
+              <li><strong>Full Markdown Analysis Suite:</strong> Browse all 7 deep-dive documents and Python simulation code in the <a href="https://github.com/tboats/sps_merger_analysis_2027" target="_blank" rel="noopener">GitHub repository</a> (9/9 unit tests passing).</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin-top:0;">Core Peer-Reviewed Studies Parameterized</h3>
+            <ul style="font-size:0.89rem;color:var(--ink-muted);padding-left:1.15rem;">
+              <li><strong>Split / Multigrade Classes:</strong> Veenman (1995/96); Mason &amp; Burns (1996/97); Sims (2008, <em>JPAM</em>); Mariano &amp; Kirby (2009, RAND / LAUSD); Checchi &amp; De Paola (2018, <em>EER</em>).</li>
+              <li><strong>Teacher Collaboration / PLCs:</strong> Jackson &amp; Bruegmann (2009, <em>AEJ: Applied</em>); Ronfeldt et al. (2015, <em>AERJ</em>); Sun, Loeb &amp; Grissom (2017, <em>EEPA</em>).</li>
+              <li><strong>School Closures, Size &amp; K–8:</strong> Gordon et al. (2018, UChicago Consortium); Engberg et al. (2012, <em>JUE</em>); Brummet (2014, <em>JPubE</em>); Bifulco &amp; Schwegman (2020, <em>EFP</em>); Gershenson &amp; Langbein (2015, <em>EEPA</em>); Schwerdt &amp; West (2013, <em>JPubE</em>); Hill, Bloom, Black &amp; Lipsey (2008).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>SPS 2027–28 Merger Impact Model (v0.2.0)</h4>
+        <p style="margin:0;">Independent, reproducible quantitative analysis created for Seattle families, PTSAs, and public policy review. All scripts, OSPI pulls, unit tests, and assumptions are open for inspection and stress-testing.</p>
+      </div>
+      <div>
+        <h4>Deep-Dive Documentation</h4>
+        <p style="margin:0;line-height:1.8;">
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/executive-summary.md" target="_blank">Executive Summary</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/literature-meta-analysis.md" target="_blank">Literature Meta-Analysis</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/qae-john-hay-deep-dive.md" target="_blank">QAE &amp; John Hay Deep-Dive</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/narrow-group-equity-and-breakeven.md" target="_blank">Narrow Groups &amp; Break-Even</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/districtwide-aggregate-model.md" target="_blank">Districtwide Model</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/methodology-and-data-sources.md" target="_blank">Methodology</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Enlarged analytical chart" />
+  </div>
+
+  <script>
+    const DATA = window.SPS_MERGER_DATA;
+    const OUT = DATA.outputs;
+    let currentSc = "merge_at_qae_unprotected";
+    let currentAttr = "0.1";
+    let currentLadderIdx = 0;
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function fmtMo(v) {
+      return (v >= 0 ? "+" : "") + v.toFixed(2) + " mo";
+    }
+    function fmtUsdM(v) {
+      return (v >= 0 ? "+$" : "-$") + (Math.abs(v) / 1e6).toFixed(2) + "M";
+    }
+    function valClass(v) {
+      if (v > 0.05) return "val-pos";
+      if (v < -0.05) return "val-neg";
+      return "val-warn";
+    }
+
+    function renderExplorer() {
+      const run = OUT.qae_john_hay.scenarios[currentSc][currentAttr];
+      const la = run.ledger_a;
+      const lb = run.ledger_b;
+      const mc = la.monte_carlo;
+      const w = lb.wss_year2_cliff;
+      const f = lb.facilities_and_childcare;
+      const fi = lb.fiscal_5yr;
+
+      const baseMo = la.base.aggregate_cumulative_5yr_months;
+      const steelMo = la.steelman.aggregate_cumulative_5yr_months;
+
+      document.getElementById("live-kpis").innerHTML = `
+        <div class="metric-tile">
+          <div class="m-label">Base 5-Yr Academic Net</div>
+          <div class="m-val ${valClass(baseMo)}">${fmtMo(baseMo)}</div>
+          <div class="m-sub">MC P10–P90: ${fmtMo(mc.p10_5yr_months)} to ${fmtMo(mc.p90_5yr_months)} (P&gt;0: ${(mc.prob_net_positive*100).toFixed(1)}%)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-label">Steelmanned Ceiling</div>
+          <div class="m-val val-pos">${fmtMo(steelMo)}</div>
+          <div class="m-sub">Best-case split (+0.10 SD) &amp; PLC (+0.065 SD)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-label">Year 2 K–5 &amp; Splits</div>
+          <div class="m-val ${w.year2_split_classrooms > 0 ? 'val-neg' : 'val-pos'}">${w.year2_split_classrooms} split${w.year2_split_classrooms === 1 ? '' : 's'}</div>
+          <div class="m-sub">${w.year2_k5_enrollment} K–5 students • AP: ${w.assistant_principal_fte.toFixed(1)} FTE</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-label">Cafeteria &amp; Play Space</div>
+          <div class="m-val ${f.lunch_before_11am_flag ? 'val-neg' : 'val-pos'}">${f.lunch_waves_required} waves (${f.earliest_lunch_start})</div>
+          <div class="m-sub">${f.outdoor_play_sqft_per_student} sq ft/student play • ${f.childcare_unmet_seat_deficit} childcare deficit</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-label">5-Yr Net Fiscal Savings</div>
+          <div class="m-val val-pos">${fmtUsdM(fi.net_5yr_fiscal_savings_with_lease_usd)}</div>
+          <div class="m-sub">With community lease (${fmtUsdM(fi.net_5yr_fiscal_savings_usd)} vacant)</div>
+        </div>
+      `;
+
+      // Render 5 Narrow Cohort Bars (scale: -3.2 to +3.2 months)
+      const cohortDefs = [
+        ["receiving_gened", "Receiving-Campus Gen-Ed"],
+        ["displaced_gened", "Displaced-Campus Gen-Ed"],
+        ["option_pbl_or_k8", "QAE Option / PBL Cohort"],
+        ["low_income_mckinney_ell", "Low-Income, McKinney-Vento & ELL"],
+        ["sped_spp", "Special Education (IEP) & SPP+"]
+      ];
+      const maxAbs = 3.2;
+      document.getElementById("live-cohorts").innerHTML = cohortDefs.map(([k, label]) => {
+        const v = la.base.cohorts[k].cumulative_5yr_months;
+        const pct = Math.min(50, (Math.abs(v) / maxAbs) * 50);
+        const left = v >= 0 ? 50 : 50 - pct;
+        const color = v >= 0 ? "#0d7a6f" : (v < -1.5 ? "#b91c1c" : "#d97706");
+        return `
+          <div class="cohort-row">
+            <div class="cohort-name">${label}</div>
+            <div class="bar-track">
+              <div class="bar-zero"></div>
+              <div class="bar-fill" style="left:${left}%;width:${pct}%;background:${color};"></div>
+            </div>
+            <div class="cohort-val ${valClass(v)}">${fmtMo(v)}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Operational & Specialist Ratio detail
+      const r0q = lb.specialist_ratios.qae_year0;
+      const r0j = lb.specialist_ratios.john_hay_year0;
+      const r2 = lb.specialist_ratios.merged_year2_wss_realized;
+      document.getElementById("live-ops").innerHTML = `
+        <table style="font-size:0.83rem;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+          <thead>
+            <tr><th>Specialist</th><th class="num">QAE Now</th><th class="num">John Hay Now</th><th class="num">Merged Yr 2 (WSS)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Librarian</td><td class="num">1 : ${r0q.librarian}</td><td class="num">1 : ${r0j.librarian}</td><td class="num val-neg"><strong>1 : ${r2.librarian}</strong></td></tr>
+            <tr><td>Music</td><td class="num">Unlisted</td><td class="num">1 : ${r0j.music}</td><td class="num">1 : ${r2.music}</td></tr>
+            <tr><td>Art</td><td class="num">1 : ${r0q.art}</td><td class="num">1 : ${r0j.art}</td><td class="num">1 : ${r2.art}</td></tr>
+            <tr><td>Social Worker</td><td class="num">1 : ${r0q.social_worker}</td><td class="num">1 : ${r0j.social_worker}</td><td class="num">1 : ${r2.social_worker}</td></tr>
+            <tr><td>PE</td><td class="num">1 : ${r0q.pe}</td><td class="num">1 : ${r0j.pe}</td><td class="num">1 : ${r2.pe}</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:0.65rem 0 0;font-size:0.8rem;color:var(--ink-soft);">
+          Site: <strong>${lb.site === 'qae' ? 'Queen Anne Elementary (100-seat lunchroom, warming kitchen)' : 'John Hay Elementary (175-seat lunchroom, full commercial kitchen)'}</strong>.
+        </p>
+      `;
+    }
+
+    function renderLadder() {
+      const ladder = OUT.qae_john_hay.assumption_ladder_merge_at_qae_10pct;
+      const shortTitles = [
+        "Base Case (Unprotected)",
+        "+ Q&A No Layoffs (90% PBL & Retrofits)",
+        "+ Zero NC SpEd Size Drag",
+        "+ Smooth QA Transition Shock",
+        "+ Year 2 WSS Floor (0 Splits)",
+        "Full Steelman (High Split/PLC)"
+      ];
+
+      document.getElementById("ladder-btns").innerHTML = ladder.map((st, idx) => {
+        const v = st.aggregate_5yr_months;
+        return `
+          <button class="ladder-btn ${idx === currentLadderIdx ? 'active' : ''}" data-idx="${idx}">
+            <div class="ladder-step-num">Step ${idx}</div>
+            <div class="ladder-step-title">${shortTitles[idx]}</div>
+            <div class="ladder-step-val ${valClass(v)}">${fmtMo(v)}</div>
+          </button>
+        `;
+      }).join("");
+
+      const st = ladder[currentLadderIdx];
+      const v = st.aggregate_5yr_months;
+      const box = document.getElementById("ladder-detail");
+      box.className = "callout " + (v >= 0 ? "good" : (v < -0.7 ? "danger" : "warn"));
+      box.innerHTML = `
+        <div class="callout-title">Step ${currentLadderIdx}: ${st.label} — Net 5-Year Impact: <strong>${fmtMo(v)}</strong> (${(st.aggregate_5yr_sd >= 0 ? '+' : '') + st.aggregate_5yr_sd.toFixed(4)} SD)</div>
+        <p style="margin:0 0 0.55rem;font-size:0.9rem;">${st.assumptions_changed}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1.1rem;font-size:0.86rem;">
+          <span><strong>QAE PBL Cohort:</strong> <span class="${valClass(st.cohorts_5yr_months.option_pbl_or_k8)}"><strong>${fmtMo(st.cohorts_5yr_months.option_pbl_or_k8)}</strong></span></span>
+          <span><strong>Low-Income / MV / ELL:</strong> <span class="${valClass(st.cohorts_5yr_months.low_income_mckinney_ell)}"><strong>${fmtMo(st.cohorts_5yr_months.low_income_mckinney_ell)}</strong></span></span>
+          <span><strong>Special Education (IEP):</strong> <span class="${valClass(st.cohorts_5yr_months.sped_spp)}"><strong>${fmtMo(st.cohorts_5yr_months.sped_spp)}</strong></span></span>
+        </div>
+      `;
+
+      document.querySelectorAll(".ladder-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentLadderIdx = Number(btn.dataset.idx);
+          renderLadder();
+        });
+      });
+    }
+
+    function renderDistrictTable() {
+      const grps = [...OUT.districtwide_10_groupings.groupings].sort(
+        (a, b) => a.results_by_attrition["0.1"].base_5yr_months - b.results_by_attrition["0.1"].base_5yr_months
+      );
+      document.getElementById("district-tbody").innerHTML = grps.map(g => {
+        const r = g.results_by_attrition["0.1"];
+        const badge = g.grouping_id === 6
+          ? '<span class="tag tag-k8">K–8 3-Way Split</span>'
+          : (g.option_or_k8_affected ? '<span class="tag tag-opt">Option / K–8</span>' : '');
+        const highlight = g.grouping_id === 1 ? 'style="background:#fffbeb;"' : '';
+        return `
+          <tr ${highlight}>
+            <td><strong>G${String(g.grouping_id).padStart(2, '0')}</strong></td>
+            <td><strong>${g.name}</strong> ${badge}<br/><span style="font-size:0.78rem;color:var(--ink-soft);">${g.region}</span></td>
+            <td class="num">${g.modeled_students}</td>
+            <td style="font-size:0.83rem;">${Math.round(g.low_income_pct*100)}% LI · ${Math.round(g.sped_pct*100)}% SpEd · ${Math.round(g.ell_pct*100)}% ELL · ${g.mckinney_vento_count} MV</td>
+            <td class="num val-neg"><strong>${fmtMo(r.base_5yr_months)}</strong></td>
+            <td class="num val-pos">${fmtMo(r.steelman_5yr_months)}</td>
+            <td class="num val-neg">${fmtMo(r.cohorts_5yr_months.sped_spp)}</td>
+            <td class="num ${r.year2_splits_returned > 0 ? 'val-neg' : 'val-pos'}"><strong>${r.year2_splits_returned}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#scenario-btns .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scenario-btns .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSc = btn.dataset.sc;
+        renderExplorer();
+      });
+    });
+
+    document.querySelectorAll("#attr-btns .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#attr-btns .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentAttr = btn.dataset.attr;
+        renderExplorer();
+      });
+    });
+
+    renderExplorer();
+    renderLadder();
+    renderDistrictTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Build
+node_modules/
+dist/
+build/
+.next/
+.astro/
+.vercel/
+.wrangler/
+
+# Environment & Secrets (CRITICAL)
+.env
+.env.local
+.env.*.local
+*.local
+*.pem
+*.key
+credentials.json
+*.sqlite
+*.db
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

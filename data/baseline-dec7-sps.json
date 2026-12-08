@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "source": "User Context Google Doc (Dec 7, 2026 SPS meeting handouts, KING 5, FOX 13, MyNorthwest, Seattle's Child, Formative Spaces)",
+    "captured_date": "2026-12-07",
+    "target_implementation_year": "2027-28",
+    "expected_board_vote": "Late Feb / Early Mar 2027"
+  },
+  "district_context": {
+    "enrollment_current_approx": 49500,
+    "enrollment_note": "Below 50,000 students (down from ~56,000 pre-pandemic)",
+    "general_fund_budget_2026_27_usd": 1340000000,
+    "deficit_closed_2026_27_usd": 87000000,
+    "cuts_made_2026_27_usd": 50000000,
+    "withdrawn_2024_plan_max_closures": 21,
+    "withdrawn_2024_plan_est_savings_usd": 31500000,
+    "historical_sps_closure_attrition_max_pct": 0.20,
+    "historical_sps_closure_years": [2007, 2009],
+    "duplicate_staffing_guarantee_years": 1
+  },
+  "qae_john_hay_handout_dec7": {
+    "john_hay": {
+      "school_id": "john_hay",
+      "name": "John Hay Elementary School",
+      "school_type": "neighborhood_attendance",
+      "pedagogy": "standard_neighborhood",
+      "building_year": 1989,
+      "remodel_year": null,
+      "building_sqft": 51362,
+      "enrollment_k5": 216,
+      "split_classrooms": 5,
+      "singleton_grades": 0,
+      "fte": {
+        "social_worker": 0.5,
+        "art": 0.5,
+        "librarian": 0.5,
+        "music": 0.5,
+        "pe": 1.0
+      },
+      "sped_pathways": ["Resource", "Extended Resource", "Focus"],
+      "facility_features": {
+        "lunchroom_seats": 175,
+        "full_commercial_kitchen": true,
+        "outdoor_play_relative_to_qae": 2.0,
+        "single_building_layout": true,
+        "has_spp_plus_preschool": true,
+        "has_sensory_rooms": true,
+        "has_on_site_shower_laundry": true
+      }
+    },
+    "qae": {
+      "school_id": "qae",
+      "name": "Queen Anne Elementary School",
+      "school_type": "option_school",
+      "pedagogy": "project_based_learning",
+      "building_year": null,
+      "remodel_year": 2019,
+      "building_sqft": 65661,
+      "enrollment_k5": 186,
+      "split_classrooms": 2,
+      "singleton_grades": 4,
+      "fte": {
+        "social_worker": 0.5,
+        "art": 0.5,
+        "librarian": 0.9,
+        "music": 0.0,
+        "pe": 1.0
+      },
+      "sped_pathways": ["Resource"],
+      "facility_features": {
+        "lunchroom_seats": 100,
+        "full_commercial_kitchen": false,
+        "outdoor_play_relative_to_qae": 1.0,
+        "single_building_layout": false,
+        "has_spp_plus_preschool": false,
+        "has_sensory_rooms": false,
+        "has_on_site_shower_laundry": false
+      }
+    },
+    "sps_merged_projection_year1": {
+      "school_type": "TBD",
+      "site": "TBD",
+      "enrollment_k5": 402,
+      "split_classrooms": 0,
+      "singleton_grades": 0,
+      "fte": {
+        "social_worker": 1.0,
+        "art": 1.0,
+        "librarian": 1.4,
+        "music": 0.5,
+        "pe": 2.0
+      },
+      "sped_pathways": ["Resource", "Extended Resource", "Focus"],
+      "caveat": "Estimate pending enrollment; duplicate positions (including co-principals) held through Year 1 only."
+    }
+  },
+  "proposed_groupings_10": [
+    {
+      "grouping_id": 1,
+      "name": "John Hay / Queen Anne Elementary",
+      "region": "Queen Anne",
+      "grade_band": "K-5",
+      "option_or_k8_affected": true,
+      "schools": [
+        { "name": "John Hay Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "Queen Anne Elementary School", "role": "option_pbl", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 2,
+      "name": "Licton Springs K-8 / Salmon Bay K-8",
+      "region": "North / Northwest Seattle",
+      "grade_band": "K-8",
+      "option_or_k8_affected": true,
+      "schools": [
+        { "name": "Licton Springs K-8", "role": "option_k8", "grade_band": "K-8" },
+        { "name": "Salmon Bay K-8", "role": "option_k8", "grade_band": "K-8" }
+      ]
+    },
+    {
+      "grouping_id": 3,
+      "name": "Sacajawea / John Rogers Elementary",
+      "region": "Northeast Seattle",
+      "grade_band": "K-5",
+      "option_or_k8_affected": false,
+      "schools": [
+        { "name": "Sacajawea Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "John Rogers Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 4,
+      "name": "Rainier View / Rising Star Elementary",
+      "region": "South Seattle",
+      "grade_band": "K-5",
+      "option_or_k8_affected": false,
+      "schools": [
+        { "name": "Rainier View Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "Rising Star Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 5,
+      "name": "Stevens / Montlake Elementary",
+      "region": "Capitol Hill / Montlake",
+      "grade_band": "K-5",
+      "option_or_k8_affected": false,
+      "schools": [
+        { "name": "Stevens Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "Montlake Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 6,
+      "name": "Orca K-8 / MLK Jr. Elementary / Mercer Middle School",
+      "region": "South Seattle",
+      "grade_band": "K-8_three_way_split",
+      "option_or_k8_affected": true,
+      "schools": [
+        { "name": "Orca K-8", "role": "option_k8_dissolved", "grade_band": "K-8" },
+        { "name": "Martin Luther King Jr. Elementary School", "role": "neighborhood_receiving_k5", "grade_band": "K-5" },
+        { "name": "Mercer International Middle School", "role": "neighborhood_receiving_6_8", "grade_band": "6-8" }
+      ]
+    },
+    {
+      "grouping_id": 7,
+      "name": "Decatur / View Ridge Elementary",
+      "region": "Northeast Seattle",
+      "grade_band": "K-5",
+      "option_or_k8_affected": true,
+      "schools": [
+        { "name": "Decatur Elementary School", "role": "option_advanced_learning", "grade_band": "K-5" },
+        { "name": "View Ridge Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 8,
+      "name": "Sanislo / Highland Park Elementary",
+      "region": "West Seattle / Delridge",
+      "grade_band": "K-5",
+      "option_or_k8_affected": false,
+      "schools": [
+        { "name": "Sanislo Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "Highland Park Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 9,
+      "name": "Sandpoint / Laurelhurst Elementary",
+      "region": "Northeast Seattle",
+      "grade_band": "K-5",
+      "option_or_k8_affected": false,
+      "schools": [
+        { "name": "Sandpoint Elementary School", "role": "neighborhood", "grade_band": "K-5" },
+        { "name": "Laurelhurst Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    },
+    {
+      "grouping_id": 10,
+      "name": "Cedar Park / James Baldwin Elementary",
+      "region": "Northgate / Lake City",
+      "grade_band": "K-5",
+      "option_or_k8_affected": true,
+      "schools": [
+        { "name": "Cedar Park Elementary School", "role": "option_school", "grade_band": "K-5" },
+        { "name": "James Baldwin Elementary School", "role": "neighborhood", "grade_band": "K-5" }
+      ]
+    }
+  ]
+}

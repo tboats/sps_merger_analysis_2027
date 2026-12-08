@@ -1,0 +1,7 @@
+# Verified environment on 2026-12-07 (Python 3.14.5)
+numpy>=2.0.0
+pandas>=2.0.0
+scipy>=1.14.0
+matplotlib>=3.9.0
+requests>=2.31.0
+# Tests use stdlib unittest (compatible with both `python3 -m unittest` and `pytest`)

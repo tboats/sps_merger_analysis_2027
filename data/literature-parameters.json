@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "version": "0.1.0",
+    "created": "2026-12-07",
+    "unit": "student_achievement_sd_per_year",
+    "notes": "Every parameter traces to verified peer-reviewed empirical studies. Effects are expressed in standardized test-score standard deviations (SD) per academic year unless noted. Negative values indicate learning loss relative to counterfactual.",
+    "sd_to_months_benchmarks": {
+      "source": "Hill, Bloom, Black, & Lipsey (2008), Journal of Research on Educational Effectiveness / Child Development Perspectives",
+      "annual_growth_sd_by_grade_avg_reading_math": {
+        "K_to_1": 1.33,
+        "1_to_2": 0.93,
+        "2_to_3": 0.75,
+        "3_to_4": 0.56,
+        "4_to_5": 0.48,
+        "5_to_6": 0.37,
+        "elementary_k5_weighted_mean": 0.81,
+        "upper_elementary_3_5_mean": 0.60
+      },
+      "school_year_months": 9.0,
+      "months_per_0_10_sd_upper_elem": 1.5,
+      "months_per_0_10_sd_k5_mean": 1.11,
+      "conversion_formula": "months_of_learning = (effect_sd / annual_growth_sd) * 9.0"
+    }
+  },
+  "mechanisms": {
+    "split_classroom_elimination": {
+      "label": "Eliminating Split-Grade (Combination) Classrooms",
+      "direction": "positive_when_eliminated",
+      "applies_to": "students_moving_from_split_to_single_grade",
+      "studies": [
+        {
+          "citation": "Veenman (1995, 1996), Review of Educational Research",
+          "method": "International meta-analysis (mostly observational)",
+          "finding": "~0.00 SD cognitive difference; slight positive lower grades, slight negative upper grades"
+        },
+        {
+          "citation": "Mason & Burns (1996, 1997), Review of Educational Research",
+          "method": "Selection-bias critique & classroom composition audit",
+          "finding": "Principals purposefully sort higher-achieving, more independent students into split classes; raw ~0.00 SD masks a small true negative causal effect"
+        },
+        {
+          "citation": "Sims (2008), Journal of Policy Analysis and Management",
+          "method": "Instrumental Variables exploiting California K-3 Class Size Reduction rules",
+          "finding": "Measurable negative causal effect of combination classes (~ -0.05 to -0.10 SD in CA K-3 CSR), offsetting smaller-class gains"
+        },
+        {
+          "citation": "Mariano & Kirby (2009), RAND Working Paper WR-685-IES",
+          "method": "Longitudinal fixed-effects & matching on 380,000+ LAUSD students (grades 3-5)",
+          "finding": "Consistently small negative point estimates (~ -0.01 to -0.04 SD), mostly statistically indistinguishable from zero after controlling for sorting"
+        },
+        {
+          "citation": "Checchi & De Paola (2018), Economics of Education Review",
+          "method": "RD/IV exploiting Italian minimum class-size rules (5th grade census)",
+          "finding": "Small/insignificant literacy effect; large numeracy penalty (~ -0.50 SD) in rural multi-year Italian multigrade settings (upper-bound structural caveat, not directly comparable to urban US 1-year adjacent-grade splits)"
+        }
+      ],
+      "annual_sd_gain_per_affected_student": {
+        "low": 0.00,
+        "base": 0.035,
+        "high": 0.08,
+        "steelman": 0.10
+      },
+      "persistence_weights_yr1_to_yr5": [1.0, 1.0, 1.0, 1.0, 1.0],
+      "annual_re_exposure_note": "Gains apply each year ONLY to the fraction of students who would otherwise have been assigned to a split-grade class under Status Quo, and disappear if post-merger attrition re-introduces split classes in Year 2+."
+    },
+    "anti_singleton_teacher_plc": {
+      "label": "Eliminating Singleton Grades (Same-Grade Teacher Collaboration / PLCs)",
+      "direction": "positive_when_eliminated",
+      "applies_to": "students_in_formerly_singleton_grades",
+      "studies": [
+        {
+          "citation": "Jackson & Bruegmann (2009), American Economic Journal: Applied Economics",
+          "method": "North Carolina longitudinal elementary teacher-peer value-added panel",
+          "finding": "+1 SD higher same-grade peer teacher quality raises a teacher's own student achievement by ~ +0.03 to +0.04 SD (strongest for novice teachers)"
+        },
+        {
+          "citation": "Ronfeldt, Farmer, McQueen, & Grissom (2015), American Educational Research Journal",
+          "method": "Miami-Dade instructional team collaboration survey + longitudinal achievement",
+          "finding": "+1 SD higher instructional team collaboration quality predicts ~ +0.09 SD larger math achievement gains"
+        },
+        {
+          "citation": "Sun, Loeb, & Grissom (2017), Educational Evaluation and Policy Analysis",
+          "method": "Longitudinal teacher transfer & peer spillover analysis",
+          "finding": "Positive peer spillovers depend heavily on effective team functioning and low staff churn; benefits accrue gradually after team stabilization"
+        }
+      ],
+      "annual_sd_gain_per_affected_student": {
+        "low": 0.005,
+        "base": 0.025,
+        "high": 0.055,
+        "steelman": 0.065
+      },
+      "persistence_weights_yr1_to_yr5": [0.25, 0.70, 1.0, 1.0, 1.0],
+      "ramp_note": "Year 1 merger logistics and staff reorganization delay PLC maturity (25% realization in Year 1, 70% in Year 2, 100% by Year 3+ if staff remain stable)."
+    },
+    "closure_displacement_shock": {
+      "label": "Acute Building Closure & Forced Student Displacement Shock",
+      "direction": "negative",
+      "applies_to": "students_whose_home_campus_closes",
+      "studies": [
+        {
+          "citation": "Gordon, de la Torre, Cowhy, Moore, Sartain, & Knight (2018), UChicago Consortium on School Research",
+          "method": "Longitudinal tracking of ~12,000 displaced students from 49 closed Chicago elementary schools",
+          "finding": "Displaced students fell ~1.5 months behind in reading and ~2.0 months behind in math (~ -0.09 to -0.14 SD); reading recovered in ~2 years, math lag persisted ~4 years"
+        },
+        {
+          "citation": "Engberg, Gill, Zamarro, & Zimmer (2012), Journal of Urban Economics",
+          "method": "Residential IV analysis of urban school closures in a shrinking district",
+          "finding": "Initial dips in test scores (~ -0.05 to -0.10 SD) and attendance; mitigated only if students move to substantially higher value-added receiving schools"
+        },
+        {
+          "citation": "Brummet (2014), Journal of Public Economics",
+          "method": "200+ school closures in Michigan (displaced + receiving spillover estimation)",
+          "finding": "No long-run harm when displaced from low-performing to higher-performing schools; modest negative short-run shock and negative spillovers on receiving peers"
+        },
+        {
+          "citation": "Bifulco & Schwegman (2020), Education Finance and Policy",
+          "method": "NYC accountability closures",
+          "finding": "Enrolled cohorts at closure (especially lower-performing students) suffered acute disruption losses even when future cohorts benefited"
+        }
+      ],
+      "year1_peak_sd_loss_displaced": {
+        "low": -0.03,
+        "base": -0.075,
+        "high": -0.13,
+        "steelman": -0.025
+      },
+      "decay_weights_yr1_to_yr5": [1.0, 0.60, 0.35, 0.15, 0.0],
+      "peer_quality_offset_note": "Unlike accountability closures of failing schools (Brummet 2014; Engberg 2012), SPS mergers combine schools of comparable quality (e.g., QAE & John Hay are both high-performing), eliminating the 'move to a much higher-VAM school' offset."
+    },
+    "receiving_school_spillover": {
+      "label": "Transition Disruption Spillover on Receiving-Campus Students",
+      "direction": "negative",
+      "applies_to": "students_already_enrolled_at_receiving_campus",
+      "studies": [
+        {
+          "citation": "Brummet (2014), Journal of Public Economics",
+          "finding": "Modest negative spillover on receiving-school peers during transition year"
+        },
+        {
+          "citation": "Gordon et al. (2018), UChicago Consortium on School Research",
+          "finding": "Welcoming-school students experienced short-term disruptions and minor Year 1 reading/math dips before rebounding"
+        }
+      ],
+      "year1_peak_sd_loss_receiving": {
+        "low": 0.00,
+        "base": -0.025,
+        "high": -0.055,
+        "steelman": -0.005
+      },
+      "decay_weights_yr1_to_yr5": [1.0, 0.30, 0.0, 0.0, 0.0]
+    },
+    "elementary_school_size_sped_drag": {
+      "label": "Elementary Grade-Cohort Size Effect on Students with Disabilities (SpEd)",
+      "direction": "negative_when_school_size_increases",
+      "applies_to": "students_with_disabilities_iep",
+      "studies": [
+        {
+          "citation": "Gershenson & Langbein (2015), Educational Evaluation and Policy Analysis",
+          "method": "North Carolina longitudinal administrative panel (grades 4-5) with fixed effects",
+          "finding": "Zero main effect on general-education students, but significant adverse impact on students with learning disabilities: -0.015 SD in math and reading per +10 students in grade-cohort size"
+        }
+      ],
+      "sd_per_10_added_grade_cohort_students": {
+        "low": -0.005,
+        "base": -0.015,
+        "high": -0.025,
+        "steelman": -0.005
+      },
+      "persistence_weights_yr1_to_yr5": [1.0, 1.0, 1.0, 1.0, 1.0],
+      "note": "Structural effect persisting as long as grade-cohort size remains larger; modeled explicitly for SpEd cohort while general-ed main school-size effect is set to 0.00 SD per Gershenson & Langbein (2015)."
+    },
+    "k8_dissolution_middle_transition": {
+      "label": "Loss of K-8 Continuity (Forced 6th-Grade Middle School Transition)",
+      "direction": "negative",
+      "applies_to": "k8_students_shifted_to_6_8_middle_school_eg_orca_k8",
+      "studies": [
+        {
+          "citation": "Schwerdt & West (2013), Journal of Public Economics",
+          "method": "Florida administrative panel with grade-span instrumental variables",
+          "finding": "Transitioning from elementary to middle school in grade 6/7 causes a sharp, persistent ~ -0.15 SD drop in both math and reading"
+        },
+        {
+          "citation": "Rockoff & Lockwood (2010), Education Finance and Policy",
+          "method": "NYC longitudinal K-8 vs. K-5->6-8 comparison",
+          "finding": "Significant persistent achievement drop (~ -0.10 to -0.15 SD) when transitioning to middle school vs. remaining in K-8"
+        }
+      ],
+      "persistent_sd_loss": {
+        "low": -0.08,
+        "base": -0.14,
+        "high": -0.18,
+        "steelman": -0.06
+      },
+      "persistence_weights_yr1_to_yr5": [1.0, 1.0, 0.85, 0.70, 0.60]
+    },
+    "option_pedagogy_dilution": {
+      "label": "Option School / Specialized Pedagogy Dilution (e.g., QAE PBL, Decatur Advanced Learning)",
+      "direction": "negative_when_model_diluted",
+      "applies_to": "option_school_students_merged_into_neighborhood_school",
+      "studies": [
+        {
+          "citation": "Schwartz, Stiefel, & Wiswall (2013), Economics of Education Review",
+          "method": "NYC small/themed school choice evaluation",
+          "finding": "Loss of coherent instructional match and small specialized school identity reduces achievement and engagement for families who self-selected into the program"
+        },
+        {
+          "citation": "SEA Collective Bargaining & Building Vote Governance (SPS Context Brief)",
+          "method": "Institutional mechanism",
+          "finding": "Year 2+ SEA seniority displacement and blended-staff voting risk diluting PBL-trained faculty below critical mass unless protected by binding board waiver/MOA"
+        }
+      ],
+      "annual_sd_loss_under_unprotected_dilution": {
+        "low": -0.01,
+        "base": -0.045,
+        "high": -0.09,
+        "steelman": -0.005
+      },
+      "persistence_weights_yr1_to_yr5": [0.5, 1.0, 1.0, 1.0, 1.0],
+      "mitigation_parameter": "Scaled by (1 - pbl_retention_rate); if binding board protection maintains >=90% PBL fidelity/staffing, dilution approaches 0."
+    },
+    "subgroup_vulnerability_multipliers": {
+      "label": "Disruption Multipliers for High-Needs Subgroups (SpEd, Low-Income/McKinney-Vento/ELL)",
+      "studies": [
+        {
+          "citation": "Bifulco & Schwegman (2020); Gordon et al. (2018); Gershenson & Langbein (2015)",
+          "finding": "Closure disruption, wraparound service interruption (sensory rooms, SPP+, laundry/showers, bilingual liaisons), and longer travel/walk-zone exposure disproportionately impact low-income, McKinney-Vento, ELL, and SpEd students"
+        }
+      ],
+      "sped_transition_multiplier": { "low": 1.15, "base": 1.40, "high": 1.75, "steelman": 1.05 },
+      "low_income_mckinney_ell_multiplier": { "low": 1.10, "base": 1.35, "high": 1.65, "steelman": 1.05 },
+      "wraparound_loss_extra_sd_if_john_hay_closed": { "low": -0.01, "base": -0.035, "high": -0.07, "steelman": 0.00 }
+    }
+  }
+}

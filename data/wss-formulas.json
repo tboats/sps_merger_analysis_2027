@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "version": "0.1.0",
+    "created": "2026-12-07",
+    "sources": [
+      "SPS 2025-26 & 2026-27 Weighted Staffing Standards (WSS) / Purple Book & Gold Book",
+      "SPS 2026-27 Adopted Budget ($1.34B General Fund)",
+      "SPS 2024 Closure Savings Estimates ($750K-$2.5M per school; $25.5M-$31.5M across 17-21 schools)",
+      "Dec 7, 2026 SPS QAE/John Hay Meeting Handouts"
+    ]
+  },
+  "wss_elementary_staffing": {
+    "state_funded_k3_ratio_2026_27": 17.0,
+    "physical_classroom_cap_k3_typical": 22,
+    "physical_classroom_cap_4_5_typical": 28,
+    "wss_divisor_k3_gened_classroom": 21.0,
+    "wss_divisor_4_5_gened_classroom": 28.0,
+    "singleton_grade_max_students_k3": 23,
+    "singleton_grade_max_students_4_5": 28,
+    "split_class_remainder_trigger_min_students": 4,
+    "split_class_remainder_trigger_max_students_k3": 14,
+    "split_class_remainder_trigger_max_students_4_5": 17,
+    "assistant_principal_certificated_fte_thresholds": {
+      "fte_0_5": 25.5,
+      "fte_1_0": 29.0,
+      "fte_2_0": 39.0
+    },
+    "specialist_wss_enrollment_tiers": {
+      "note": "Approximate Year 2+ WSS scaling anchored to Dec 7 SPS QAE (186), John Hay (216), and Merged (402) tables",
+      "librarian_fte_per_student_tier": [
+        { "max_enrollment": 250, "fte": 0.5 },
+        { "max_enrollment": 400, "fte": 0.8 },
+        { "max_enrollment": 600, "fte": 1.0 }
+      ],
+      "art_fte_per_student_tier": [
+        { "max_enrollment": 250, "fte": 0.5 },
+        { "max_enrollment": 375, "fte": 0.8 },
+        { "max_enrollment": 550, "fte": 1.0 }
+      ],
+      "music_fte_per_student_tier": [
+        { "max_enrollment": 350, "fte": 0.5 },
+        { "max_enrollment": 550, "fte": 0.8 },
+        { "max_enrollment": 750, "fte": 1.0 }
+      ],
+      "pe_fte_per_student_tier": [
+        { "max_enrollment": 250, "fte": 1.0 },
+        { "max_enrollment": 360, "fte": 1.5 },
+        { "max_enrollment": 520, "fte": 2.0 }
+      ],
+      "social_worker_fte_per_student_tier": [
+        { "max_enrollment": 250, "fte": 0.5 },
+        { "max_enrollment": 375, "fte": 0.8 },
+        { "max_enrollment": 550, "fte": 1.0 }
+      ]
+    },
+    "duplicate_position_protection_years": 1
+  },
+  "fiscal_parameters_usd": {
+    "annual_fixed_overhead_savings_per_closed_school": {
+      "low": 750000,
+      "base": 1500000,
+      "high": 2200000,
+      "note": "Principal, office admin, custodial base, utilities; matches SPS 2024 range ($750K-$2.5M, avg ~$1.5M)"
+    },
+    "year1_duplicate_staffing_and_transition_cost": {
+      "low": 450000,
+      "base": 850000,
+      "high": 1400000,
+      "note": "Co-principal, duplicate admin/office staff held Year 1, moving logistics, community transition"
+    },
+    "capital_retrofit_cost_merge_at_qae": {
+      "low": 600000,
+      "base": 1800000,
+      "high": 3500000,
+      "note": "Kitchen/warming expansion, SPP+ preschool restrooms, sensory/Focus room buildout, perimeter fencing, lunchroom overflow"
+    },
+    "capital_retrofit_cost_merge_at_john_hay": {
+      "low": 400000,
+      "base": 1100000,
+      "high": 2200000,
+      "note": "1989 building HVAC/roof/accessibility refresh & classroom updates; already has full kitchen, 175-seat lunchroom, SPP+, sensory rooms, laundry/showers"
+    },
+    "annual_vacated_building_holding_cost": {
+      "low": 150000,
+      "base": 300000,
+      "high": 500000,
+      "note": "Basic utilities, security, insurance, mothball maintenance if not leased"
+    },
+    "annual_community_library_lease_revenue_yr2_plus": {
+      "low": 100000,
+      "base": 250000,
+      "high": 450000,
+      "note": "Q&A update: SPS does not plan to sell vacated buildings, may lease to community orgs or Seattle Public Library starting Year 2 (Year 1 = transition/vacant)"
+    },
+    "natural_teacher_attrition_annual_pct": {
+      "low": 0.08,
+      "base": 0.09,
+      "high": 0.10,
+      "note": "Q&A update: SPS stated no teachers will lose jobs; excess staff absorbed via 8-10%/yr natural attrition (non-backfill), delaying ~15-25% of Year 2 payroll efficiency while reducing abrupt layoff trauma"
+    },
+    "wa_state_marginal_revenue_loss_per_exiting_pupil_annual": {
+      "low": 10500,
+      "base": 12200,
+      "high": 14500,
+      "note": "Marginal Washington State prototype apportionment revenue lost when an attriting student leaves SPS entirely (private school/out-of-district), net of avoided variable classroom teacher cost at margin (~$5,500 net fiscal loss if teacher FTE adjusts, or full ~$12,200 gross revenue loss before teacher FTE cut)"
+    },
+    "net_fiscal_loss_per_exiting_pupil_after_staff_adjust_annual": {
+      "low": 3500,
+      "base": 5200,
+      "high": 7500,
+      "note": "Residual net fiscal drag to SPS per pupil exiting the district (lost state funding minus marginal teacher FTE reduction, reflecting fixed central/building costs)"
+    },
+    "share_of_attrition_exiting_sps_entirely": {
+      "low": 0.35,
+      "base": 0.55,
+      "high": 0.75,
+      "note": "Share of attriting families who leave SPS for private/suburban schools vs. transferring to another SPS school (higher in affluent neighborhoods like Queen Anne/Northeast Seattle)"
+    }
+  },
+  "operational_benchmarks": {
+    "lunch_period_minutes": 25,
+    "lunch_turnover_minutes": 10,
+    "ideal_lunch_start_hour": 11.25,
+    "min_acceptable_lunch_start_hour": 11.0,
+    "qae_est_outdoor_play_sqft": 22000,
+    "john_hay_est_outdoor_play_sqft": 46000,
+    "recommended_outdoor_play_sqft_per_student": 100,
+    "childcare_demand_rate_elem": 0.32,
+    "qae_est_licensed_childcare_seats": 75,
+    "john_hay_est_licensed_childcare_seats": 85
+  }
+}
