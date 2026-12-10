@@ -315,7 +315,7 @@ def chart_6_negative_drivers_and_assumption_ladder() -> None:
     base_step = ladder[0]
     cm = base_step["components_5yr_months"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.5), dpi=200)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.8), dpi=200)
 
     # Panel A: Component Breakdown (Base Unprotected at QAE, 10% attrition)
     comp_items = [
@@ -348,10 +348,10 @@ def chart_6_negative_drivers_and_assumption_ladder() -> None:
 
     # Panel B: Skeptic's Assumption Ladder
     short_labels_b = [
-        "0. Base Case\n(All 5 Negatives)",
-        "1. + Q&A No-Layoffs\n(90% PBL & Retrofits)",
-        "2. + Zero SpEd\nSize Drag (= 0)",
-        "3. + Smooth QA\nTransition Shock",
+        "0. Base Case\n(Unprotected)",
+        "1. + No Layoffs\n(90% PBL / Wrap.)",
+        "2. + Zero SpEd\nSize Drag",
+        "3. + Smooth QA\nTransition",
         "4. + Yr 2 WSS\nFloor (0 Splits)",
         "5. Full Steelman\n(High Split/PLC)",
     ]
@@ -359,16 +359,16 @@ def chart_6_negative_drivers_and_assumption_ladder() -> None:
     cols_b = [C_RED if v < -0.5 else (C_ORANGE if v < 0 else (C_BLUE if v < 1.5 else C_TEAL)) for v in vals_b]
 
     x_b = np.arange(len(short_labels_b))
-    bars_b = ax2.bar(x_b, vals_b, color=cols_b, width=0.58, alpha=0.92)
+    bars_b = ax2.bar(x_b, vals_b, color=cols_b, width=0.56, alpha=0.92)
     ax2.axhline(0.0, color="#1E293B", linewidth=1.2)
     for b, v in zip(bars_b, vals_b):
         va = "bottom" if v >= 0 else "top"
         dy = 0.07 if v >= 0 else -0.08
         ax2.text(b.get_x() + b.get_width() / 2, v + dy, f"{v:+.2f} mo",
-                 ha="center", va=va, fontsize=8.5, fontweight="bold", color="#1E293B")
+                 ha="center", va=va, fontsize=8.4, fontweight="bold", color="#1E293B")
 
     ax2.set_xticks(x_b)
-    ax2.set_xticklabels(short_labels_b, fontsize=7.6, fontweight="bold")
+    ax2.set_xticklabels(short_labels_b, fontsize=8.2, fontweight="bold", rotation=28, ha="right", rotation_mode="anchor")
     ax2.set_ylim(-1.85, 3.05)
     ax2.set_ylabel("Net 5-Year Impact (Months of Learning)", fontsize=9.2, fontweight="bold")
     ax2.set_title("B. Skeptic's Assumption Ladder (Where Net Flips Positive)", fontsize=10.5, fontweight="bold")
