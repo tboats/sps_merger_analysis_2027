@@ -188,6 +188,15 @@ main {
   margin: 0 auto;
   padding: 2.25rem 1.25rem 4rem;
 }
+main a {
+  color: var(--pnw-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+main a:hover {
+  color: var(--pnw-teal);
+}
 section {
   margin-bottom: 3.5rem;
   scroll-margin-top: 72px;
