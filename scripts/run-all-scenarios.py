@@ -132,13 +132,16 @@ def main() -> None:
         pbl_ret: float,
         wrap_mit: bool,
         splits_ret: float = s_ret_10,
+        site: str = "qae",
     ) -> dict[str, Any]:
         p = dict(base_p)
         p.update(p_override)
+        recv = qae if site == "qae" else jh
+        disp = [jh] if site == "qae" else [qae]
         cfg = acad.MergerAcademicConfig(
-            scenario_name="merge_at_qae_ladder",
-            receiving_school=qae,
-            displaced_schools=[jh],
+            scenario_name=f"merge_at_{site}_ladder",
+            receiving_school=recv,
+            displaced_schools=disp,
             attrition_rate=0.10,
             pbl_retention_rate=pbl_ret,
             splits_return_in_year2_share=splits_ret,
@@ -231,6 +234,86 @@ def main() -> None:
             pbl_ret=0.95,
             wrap_mit=True,
             splits_ret=0.0,
+        ),
+    ]
+
+    assumption_ladder_john_hay = [
+        run_ladder_step(
+            "L0_base_unprotected",
+            "0. Base Case (Unprotected at John Hay)",
+            "All negative mechanisms active; QAE displaced to John Hay with 45% PBL retention (no binding MOA)",
+            {},
+            pbl_ret=0.45,
+            wrap_mit=False,
+            site="john_hay",
+        ),
+        run_ladder_step(
+            "L1_qa_no_layoffs_pbl_moa",
+            "1. + No Teacher Layoffs & 90% PBL MOA",
+            "No teacher layoffs (8-10%/yr natural attrition) + written MOA retaining 90% of QAE PBL faculty at John Hay",
+            {},
+            pbl_ret=0.90,
+            wrap_mit=True,
+            site="john_hay",
+        ),
+        run_ladder_step(
+            "L2_zero_sped_size_drag",
+            "2. + Skeptical of NC SpEd Cohort-Size Drag (= 0)",
+            "Assume pooling SpEd Focus/Extended Resource teams at John Hay fully offsets Gershenson & Langbein (2015) size penalty",
+            {"sped_size_slope": 0.0},
+            pbl_ret=0.90,
+            wrap_mit=True,
+            site="john_hay",
+        ),
+        run_ladder_step(
+            "L3_smooth_qa_transition",
+            "3. + Smooth Queen Anne Transition (Low Closure Shock)",
+            "Replace Chicago-style closure trauma (-0.075 SD) with mild planned-merger shock (-0.025 SD displaced, -0.005 SD receiving, 1.05x subgroup mult)",
+            {
+                "sped_size_slope": 0.0,
+                "disp_shock": -0.025,
+                "recv_spill": -0.005,
+                "sped_mult": 1.05,
+                "li_mult": 1.05,
+            },
+            pbl_ret=0.90,
+            wrap_mit=True,
+            site="john_hay",
+        ),
+        run_ladder_step(
+            "L4_smooth_plus_wss_floor",
+            "4. + Binding Year 2 WSS Floor (0 Splits Return)",
+            "Same smooth transition + board guarantees 0 splits return in Year 2 even at 10% attrition",
+            {
+                "sped_size_slope": 0.0,
+                "disp_shock": -0.025,
+                "recv_spill": -0.005,
+                "sped_mult": 1.05,
+                "li_mult": 1.05,
+            },
+            pbl_ret=0.90,
+            wrap_mit=True,
+            splits_ret=0.0,
+            site="john_hay",
+        ),
+        run_ladder_step(
+            "L5_full_steelman",
+            "5. Full Steelman (Best-Case Split & PLC Gains)",
+            "Smooth transition + upper-bound US split gain (+0.10 SD/yr) & PLC gain (+0.065 SD/yr) + 0 splits return",
+            {
+                "split_gain": steel_p["split_gain"],
+                "plc_gain": steel_p["plc_gain"],
+                "sped_size_slope": steel_p["sped_size_slope"],
+                "disp_shock": steel_p["disp_shock"],
+                "recv_spill": steel_p["recv_spill"],
+                "sped_mult": steel_p["sped_mult"],
+                "li_mult": steel_p["li_mult"],
+                "option_dilution": steel_p["option_dilution"],
+            },
+            pbl_ret=0.95,
+            wrap_mit=True,
+            splits_ret=0.0,
+            site="john_hay",
         ),
     ]
 
@@ -461,19 +544,20 @@ def main() -> None:
 
     output = {
         "metadata": {
-            "version": "0.2.0",
-            "generated": "2026-12-07",
+            "version": "0.3.0",
+            "generated": "2026-12-17",
             "monte_carlo_draws": 10000,
             "rng_seed": 20261207,
             "attrition_grid": ATTRITION_GRID,
             "qa_session_updates": [
+                "Dec 16, 2026 Board Proposal: Superintendent proposed merging QAE into John Hay (reversing earlier QAE lean)",
                 "No teachers lose jobs; excess absorbed via 8-10%/yr natural attrition (non-backfill)",
-                "Buildings retained (not sold) and potentially leased to community orgs or Seattle Public Library",
-                "QAE identified as likely home campus for the QAE/John Hay merger"
+                "Buildings retained (not sold) and potentially leased to community orgs or Seattle Public Library"
             ],
         },
         "qae_john_hay": {
             "scenarios": qae_jh_runs,
+            "assumption_ladder_merge_at_john_hay_10pct": assumption_ladder_john_hay,
             "assumption_ladder_merge_at_qae_10pct": assumption_ladder_qae,
             "breakeven_thresholds": {
                 "merge_at_qae": be_qae,
@@ -514,7 +598,15 @@ def main() -> None:
     print("  Merge at QAE:", json.dumps(be_qae, indent=2))
     print("  Merge at John Hay:", json.dumps(be_jh, indent=2))
 
-    print("\n=== SKEPTIC'S ASSUMPTION LADDER (MERGE AT QAE, 10% ATTRITION) ===")
+    print("\n=== SKEPTIC'S ASSUMPTION LADDER (MERGE AT JOHN HAY — DEC 16 PROPOSAL, 10% ATTRITION) ===")
+    for st in assumption_ladder_john_hay:
+        print(
+            f"  {st['label']:58s} | Net={st['aggregate_5yr_months']:+.2f} mo (SD={st['aggregate_5yr_sd']:+.4f}) "
+            f"| SpEd={st['cohorts_5yr_months']['sped_spp']:+.2f} | LI={st['cohorts_5yr_months']['low_income_mckinney_ell']:+.2f} "
+            f"| QAE_PBL={st['cohorts_5yr_months']['option_pbl_or_k8']:+.2f}"
+        )
+
+    print("\n=== SKEPTIC'S ASSUMPTION LADDER (MERGE AT QAE COUNTERFACTUAL, 10% ATTRITION) ===")
     for st in assumption_ladder_qae:
         print(
             f"  {st['label']:58s} | Net={st['aggregate_5yr_months']:+.2f} mo (SD={st['aggregate_5yr_sd']:+.4f}) "

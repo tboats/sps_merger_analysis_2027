@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "0.2.0",
-    "generated": "2026-12-07",
+    "version": "0.3.0",
+    "generated": "2026-12-17",
     "monte_carlo_draws": 10000,
     "rng_seed": 20261207,
     "attrition_grid": [
@@ -12,9 +12,9 @@
       0.2
     ],
     "qa_session_updates": [
+      "Dec 16, 2026 Board Proposal: Superintendent proposed merging QAE into John Hay (reversing earlier QAE lean)",
       "No teachers lose jobs; excess absorbed via 8-10%/yr natural attrition (non-backfill)",
-      "Buildings retained (not sold) and potentially leased to community orgs or Seattle Public Library",
-      "QAE identified as likely home campus for the QAE/John Hay merger"
+      "Buildings retained (not sold) and potentially leased to community orgs or Seattle Public Library"
     ]
   },
   "qae_john_hay": {
@@ -7795,6 +7795,200 @@
         }
       }
     },
+    "assumption_ladder_merge_at_john_hay_10pct": [
+      {
+        "step_id": "L0_base_unprotected",
+        "label": "0. Base Case (Unprotected at John Hay)",
+        "assumptions_changed": "All negative mechanisms active; QAE displaced to John Hay with 45% PBL retention (no binding MOA)",
+        "aggregate_5yr_sd": -0.09793,
+        "aggregate_5yr_months": -1.088,
+        "components_5yr_sd": {
+          "split_elimination": 0.06208,
+          "anti_singleton_plc": 0.03046,
+          "closure_displacement": -0.07976,
+          "receiving_spillover": -0.01746,
+          "sped_school_size_drag": -0.04171,
+          "option_or_k8_disruption": -0.05153,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 0.69,
+          "anti_singleton_plc": 0.338,
+          "closure_displacement": -0.886,
+          "receiving_spillover": -0.194,
+          "sped_school_size_drag": -0.463,
+          "option_or_k8_disruption": -0.573,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": -0.592,
+          "receiving_gened": 0.556,
+          "option_pbl_or_k8": -1.83,
+          "sped_spp": -2.335,
+          "low_income_mckinney_ell": 0.214
+        }
+      },
+      {
+        "step_id": "L1_qa_no_layoffs_pbl_moa",
+        "label": "1. + No Teacher Layoffs & 90% PBL MOA",
+        "assumptions_changed": "No teacher layoffs (8-10%/yr natural attrition) + written MOA retaining 90% of QAE PBL faculty at John Hay",
+        "aggregate_5yr_sd": -0.05576,
+        "aggregate_5yr_months": -0.62,
+        "components_5yr_sd": {
+          "split_elimination": 0.06208,
+          "anti_singleton_plc": 0.03046,
+          "closure_displacement": -0.07976,
+          "receiving_spillover": -0.01746,
+          "sped_school_size_drag": -0.04171,
+          "option_or_k8_disruption": -0.00937,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 0.69,
+          "anti_singleton_plc": 0.338,
+          "closure_displacement": -0.886,
+          "receiving_spillover": -0.194,
+          "sped_school_size_drag": -0.463,
+          "option_or_k8_disruption": -0.104,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": -0.592,
+          "receiving_gened": 0.556,
+          "option_pbl_or_k8": -0.817,
+          "sped_spp": -2.335,
+          "low_income_mckinney_ell": 0.214
+        }
+      },
+      {
+        "step_id": "L2_zero_sped_size_drag",
+        "label": "2. + Skeptical of NC SpEd Cohort-Size Drag (= 0)",
+        "assumptions_changed": "Assume pooling SpEd Focus/Extended Resource teams at John Hay fully offsets Gershenson & Langbein (2015) size penalty",
+        "aggregate_5yr_sd": -0.01406,
+        "aggregate_5yr_months": -0.156,
+        "components_5yr_sd": {
+          "split_elimination": 0.06208,
+          "anti_singleton_plc": 0.03046,
+          "closure_displacement": -0.07976,
+          "receiving_spillover": -0.01746,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.00937,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 0.69,
+          "anti_singleton_plc": 0.338,
+          "closure_displacement": -0.886,
+          "receiving_spillover": -0.194,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.104,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": -0.592,
+          "receiving_gened": 0.556,
+          "option_pbl_or_k8": -0.817,
+          "sped_spp": -0.148,
+          "low_income_mckinney_ell": 0.214
+        }
+      },
+      {
+        "step_id": "L3_smooth_qa_transition",
+        "label": "3. + Smooth Queen Anne Transition (Low Closure Shock)",
+        "assumptions_changed": "Replace Chicago-style closure trauma (-0.075 SD) with mild planned-merger shock (-0.025 SD displaced, -0.005 SD receiving, 1.05x subgroup mult)",
+        "aggregate_5yr_sd": 0.05509,
+        "aggregate_5yr_months": 0.612,
+        "components_5yr_sd": {
+          "split_elimination": 0.06208,
+          "anti_singleton_plc": 0.03046,
+          "closure_displacement": -0.02459,
+          "receiving_spillover": -0.00349,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.00937,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 0.69,
+          "anti_singleton_plc": 0.338,
+          "closure_displacement": -0.273,
+          "receiving_spillover": -0.039,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.104,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": 0.574,
+          "receiving_gened": 0.845,
+          "option_pbl_or_k8": 0.349,
+          "sped_spp": 0.745,
+          "low_income_mckinney_ell": 0.834
+        }
+      },
+      {
+        "step_id": "L4_smooth_plus_wss_floor",
+        "label": "4. + Binding Year 2 WSS Floor (0 Splits Return)",
+        "assumptions_changed": "Same smooth transition + board guarantees 0 splits return in Year 2 even at 10% attrition",
+        "aggregate_5yr_sd": 0.0631,
+        "aggregate_5yr_months": 0.701,
+        "components_5yr_sd": {
+          "split_elimination": 0.07009,
+          "anti_singleton_plc": 0.03046,
+          "closure_displacement": -0.02459,
+          "receiving_spillover": -0.00349,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.00937,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 0.779,
+          "anti_singleton_plc": 0.338,
+          "closure_displacement": -0.273,
+          "receiving_spillover": -0.039,
+          "sped_school_size_drag": 0.0,
+          "option_or_k8_disruption": -0.104,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": 0.629,
+          "receiving_gened": 0.963,
+          "option_pbl_or_k8": 0.404,
+          "sped_spp": 0.834,
+          "low_income_mckinney_ell": 0.923
+        }
+      },
+      {
+        "step_id": "L5_full_steelman",
+        "label": "5. Full Steelman (Best-Case Split & PLC Gains)",
+        "assumptions_changed": "Smooth transition + upper-bound US split gain (+0.10 SD/yr) & PLC gain (+0.065 SD/yr) + 0 splits return",
+        "aggregate_5yr_sd": 0.23695,
+        "aggregate_5yr_months": 2.633,
+        "components_5yr_sd": {
+          "split_elimination": 0.20024,
+          "anti_singleton_plc": 0.0792,
+          "closure_displacement": -0.02459,
+          "receiving_spillover": -0.00349,
+          "sped_school_size_drag": -0.0139,
+          "option_or_k8_disruption": -0.00052,
+          "wraparound_disruption": 0.0
+        },
+        "components_5yr_months": {
+          "split_elimination": 2.225,
+          "anti_singleton_plc": 0.88,
+          "closure_displacement": -0.273,
+          "receiving_spillover": -0.039,
+          "sped_school_size_drag": -0.154,
+          "option_or_k8_disruption": -0.006,
+          "wraparound_disruption": 0.0
+        },
+        "cohorts_5yr_months": {
+          "displaced_gened": 2.693,
+          "receiving_gened": 2.886,
+          "option_pbl_or_k8": 2.68,
+          "sped_spp": 2.093,
+          "low_income_mckinney_ell": 2.91
+        }
+      }
+    ],
     "assumption_ladder_merge_at_qae_10pct": [
       {
         "step_id": "L0_base_unprotected",

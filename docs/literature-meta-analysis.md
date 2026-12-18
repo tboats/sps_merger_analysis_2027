@@ -81,7 +81,22 @@ Superintendent Shuldiner's core argument is pedagogical: combining small element
 
 ---
 
-## 3. Why the Arithmetic Favors Caution
+## 3. Non-Test-Score Effects (Teacher Retention, Peer Flexibility & Multi-Age Nuances)
+
+Standardized math and reading scores do not capture several real organizational and social-emotional mechanisms cited by educators and researchers:
+
+### A. Benefits of Fewer Singletons (2–3 Teachers/Grade vs. 1)
+1. **Teacher Isolation, Burnout & Retention:** In the traditional "egg-crate" elementary structure, singleton teachers lack a job-alike peer down the hall to share lesson prep, common formative assessments, or behavioral problem-solving. Research on Professional Learning Communities (PLCs) shows strong collaborative teams buffer against emotional exhaustion and early-career teacher turnover.
+2. **Annual Classroom Reassignment Flexibility & Peer Diversity:** With 2–3 classrooms per grade instead of 1, principals can remix rosters each fall to separate peer conflicts or bullying, avoid concentrating behavioral needs in one room, and match student learning styles to teachers—whereas a singleton grade keeps the exact same ~22–26 children together in one room from Kindergarten through 5th grade.
+
+### B. Reducing Involuntary Splits vs. Intentional Multi-Age Classrooms
+1. **Teacher Workload & Stress Relief (Reducing Forced Splits):** Even [Veenman (1995)](https://doi.org/10.3102/00346543065004319) and Miller (1991)—who found ~0 raw test-score difference—emphasized that teaching two distinct grade-level curricula simultaneously imposes substantially higher prep workload, transition friction, and teacher stress. Eliminating involuntary administrative splits directly relieves that burden.
+2. **Non-Cognitive Locus of Control:** [Checchi & De Paola (2018)](https://doi.org/10.1016/j.econedurev.2018.10.003) found that students in involuntary multigrade classrooms shifted toward a more external locus of control (feeling less agency over their learning) alongside numeracy losses.
+3. **Intentional Multi-Age Nuance:** Research distinguishes **involuntary administrative splits** (driven by enrollment shortfalls) from **intentional multi-age / family-grouped classrooms** (e.g., Montessori or PBL loops). In well-supported, deliberate multi-age rooms, [Veenman (1995)](https://doi.org/10.3102/00346543065004319) documents positive **prosocial, leadership, and independence** gains (younger peers get cognitive scaffolding; older peers reinforce mastery by mentoring). Those affective gains erode when teachers are overloaded by two rigid grade curricula without dedicated support.
+
+---
+
+## 4. Why the Arithmetic Favors Caution
 
 Look at the fundamental asymmetry in **exposure vs. timing**:
 

@@ -310,21 +310,21 @@ def chart_5_breakeven_frontiers() -> None:
 
 
 def chart_6_negative_drivers_and_assumption_ladder() -> None:
-    """2-panel visual: (A) Waterfall of Merge-at-QAE Base drivers; (B) Skeptic's Assumption Ladder."""
-    ladder = OUTPUTS["qae_john_hay"]["assumption_ladder_merge_at_qae_10pct"]
+    """2-panel visual: (A) Waterfall of Merge-at-John-Hay Base drivers; (B) Skeptic's Assumption Ladder."""
+    ladder = OUTPUTS["qae_john_hay"]["assumption_ladder_merge_at_john_hay_10pct"]
     base_step = ladder[0]
     cm = base_step["components_5yr_months"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.8), dpi=200)
 
-    # Panel A: Component Breakdown (Base Unprotected at QAE, 10% attrition)
+    # Panel A: Component Breakdown (Base Unprotected at John Hay, 10% attrition)
     comp_items = [
         ("Split-Class\nElimination (+)", cm["split_elimination"], C_TEAL),
         ("Anti-Singleton\nPLCs (+)", cm["anti_singleton_plc"], "#22C55E"),
         ("Receiving\nSpillover (-)", cm["receiving_spillover"], C_AMBER),
         ("Wraparound\nDisruption (-)", cm["wraparound_disruption"], C_ORANGE),
-        ("Option/PBL\nDilution (-)", cm["option_or_k8_disruption"], C_ORANGE),
         ("SpEd Grade-Size\nDrag (-)", cm["sped_school_size_drag"], C_PURPLE),
+        ("Option/PBL\nDilution (-)", cm["option_or_k8_disruption"], C_ORANGE),
         ("Closure\nDisplacement (-)", cm["closure_displacement"], C_RED),
     ]
     labels_a = [x[0] for x in comp_items]
@@ -341,15 +341,15 @@ def chart_6_negative_drivers_and_assumption_ladder() -> None:
                  va="center", ha=ha, fontsize=8.2, fontweight="bold", color="#1E293B")
     ax1.set_yticks(y_a)
     ax1.set_yticklabels(labels_a, fontsize=8.4, fontweight="bold")
-    ax1.set_xlim(-1.45, 1.05)
+    ax1.set_xlim(-1.25, 1.05)
     ax1.set_xlabel("5-Year Contribution (Months of Learning)", fontsize=9.2, fontweight="bold")
-    ax1.set_title("A. What Drives Merge at QAE? (Base = -1.35 mo)", fontsize=10.5, fontweight="bold")
+    ax1.set_title("A. What Drives Merge at John Hay? (Base = -1.09 mo)", fontsize=10.5, fontweight="bold")
     ax1.grid(True, axis="x")
 
     # Panel B: Skeptic's Assumption Ladder
     short_labels_b = [
         "0. Base Case\n(Unprotected)",
-        "1. + No Layoffs\n(90% PBL / Wrap.)",
+        "1. + No Layoffs\n(90% PBL MOA)",
         "2. + Zero SpEd\nSize Drag",
         "3. + Smooth QA\nTransition",
         "4. + Yr 2 WSS\nFloor (0 Splits)",
@@ -369,12 +369,12 @@ def chart_6_negative_drivers_and_assumption_ladder() -> None:
 
     ax2.set_xticks(x_b)
     ax2.set_xticklabels(short_labels_b, fontsize=8.2, fontweight="bold", rotation=28, ha="right", rotation_mode="anchor")
-    ax2.set_ylim(-1.85, 3.05)
+    ax2.set_ylim(-1.60, 3.05)
     ax2.set_ylabel("Net 5-Year Impact (Months of Learning)", fontsize=9.2, fontweight="bold")
     ax2.set_title("B. Skeptic's Assumption Ladder (Where Net Flips Positive)", fontsize=10.5, fontweight="bold")
     ax2.grid(True, axis="y")
 
-    fig.suptitle("Deconstructing the Negative Impact: Merge at QAE (10% Student Attrition)",
+    fig.suptitle("Deconstructing the Negative Impact: Merge at John Hay (Dec 16 Proposal, 10% Attrition)",
                  fontsize=12, fontweight="bold", y=0.98)
     fig.text(0.01, 0.01, "Note: Panel B relaxes each contested negative assumption cumulatively from left to right. Net impact flips positive at Step 3 (smooth Queen Anne transition).",
              fontsize=7.6, color=C_SLATE)

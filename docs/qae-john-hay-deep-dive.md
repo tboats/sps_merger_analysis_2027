@@ -7,8 +7,8 @@ order: 4
 
 <!-- ⚠️ SOURCE-VERIFIED — Cross-referenced with data/model-outputs.json, data/baseline-dec7-sps.json, data/sps-schools-21.json, and scripts/operational-model.py on 2026-12-07 -->
 
-> **Version**: 0.2.0 | **Last reviewed**: 2026-12-07
-> **Q&A Site Update:** Per the Superintendent Q&A, **QAE** is the likely receiving campus for the merger, **no teachers will lose jobs** (excess absorbed via `8–10%/yr` natural attrition / non-backfill), and **John Hay will not be sold** (potential community or Seattle Public Library lease). We therefore treat **Merge at QAE** as the primary reference scenario while retaining **Merge at John Hay** as the facility/equity counterfactual.
+> **Version**: 0.3.0 | **Last reviewed**: 2026-12-17
+> **Dec 16 Board Proposal Update:** In his December 16, 2026 remarks to the Seattle School Board, Superintendent Ben Shuldiner proposed merging **QAE into John Hay** (reversing the earlier QAE lean), alongside stating **no teachers will lose jobs** (`8–10%/yr` natural attrition / non-backfill) and **vacated buildings will not be sold** (potential community or Seattle Public Library lease). We therefore treat **Merge at John Hay** as the primary proposed scenario while retaining **Merge at QAE** as the comparison counterfactual.
 
 ---
 
@@ -54,38 +54,39 @@ Notice that QAE and John Hay have **opposite classroom problems**: John Hay has 
 
 ## 2.5. Skeptic's Audit: Exactly What Drives the Negative Impacts?
 
-If you are skeptical of the `-1.35 months` Base Case for **Merge at QAE (`10%` attrition)**, you *should* inspect each negative term individually—because **not all five negative mechanisms have the same empirical certainty**, and the Superintendent Q&A directly weakens two of them!
+If you are skeptical of the `-1.09 months` Base Case for **Merge at John Hay (`10%` attrition)**, you *should* inspect each negative term individually—because **not all five negative mechanisms have the same empirical certainty**, and the superintendent's no-layoffs commitment directly weakens two of them.
 
-![Merge at QAE: Component Drivers and Skeptic's Assumption Ladder](./assets/qae-negative-drivers-and-assumption-ladder.png)
+![Merge at John Hay: Component Drivers and Skeptic's Assumption Ladder](./assets/qae-negative-drivers-and-assumption-ladder.png)
 
-### Exact Component-by-Component Decomposition (Merge at QAE, 10% Attrition)
+### Exact Component-by-Component Decomposition (Merge at John Hay, 10% Attrition)
 
 | Component (5-Year Cumulative) | Base Impact (SD / Months) | Share of Negatives | Empirical Confidence | Valid Skeptic's Critique (Why It Could Be Smaller in Queen Anne) |
 | :-- | :--: | :--: | :--: | :-- |
 | **+ Split-Class Elimination** | `+0.062 SD` (`+0.69 mo`) | *(Gain)* | **High** (US urban causal: Sims 2008; Mariano & Kirby 2009) | Only affects the `40.1%` of students actually in split classes (`5` at JH, `2` at QAE), and loses `14.3%` in Year 2+ when 1 split returns at `10%` attrition. |
 | **+ Anti-Singleton PLCs** | `+0.030 SD` (`+0.34 mo`) | *(Gain)* | **High** (Jackson & Bruegmann 2009; Ronfeldt et al. 2015) | Only applies to QAE's `4` singleton grades (`30.8%` of combined students), ramping `25% → 70% → 100%` over Years 1–3. |
-| **1. Closure Displacement Shock** | **`-0.099 SD` (`-1.09 mo`)** | **`46%`** | **High in distressed closures; Moderate transferability to Queen Anne** | Anchored to Gordon et al. (2018, Chicago 49 closures: `-1.5` to `-2.0` mo) & Engberg (2012). **Skeptic's point:** Chicago closed deeply distressed schools with staff turmoil; moving John Hay 0.6 miles to QAE with **zero teacher layoffs** and co-principals could plausibly cut this shock by 60–70% (to `-0.025 SD`). |
-| **2. Option / PBL Dilution** | **`-0.042 SD` (`-0.47 mo`)** | **`20%`** | **Low–Moderate (Institutional assumption)** | Assumes `45%` PBL dilution without binding protections. **Q&A update:** Because the merger is **at QAE** with **no teacher layoffs**, QAE's PBL staff stay in their building (pushing retention toward `~90%` initially, though natural `8–10%/yr` non-backfill can still cause slow drift). Also, PBL's advantage is mostly engagement/fit rather than proven SBAC test-score gains. |
-| **3. SpEd Grade-Cohort Size Drag** | **`-0.042 SD` (`-0.46 mo`)** | **`19%`** | **Moderate (Single-state causal study)** | From Gershenson & Langbein (2015, *EEPA*, North Carolina grades 4–5: `-0.015 SD` per `+10` grade-cohort pupils). **Skeptic's point:** Natural school-size variation in NC didn't involve pooling SpEd Focus + Extended Resource teams under one roof, which might offset part or all of the size penalty. |
-| **4. Wraparound Disruption** | **`-0.016 SD` (`-0.18 mo`)** | **`8%`** | **Conditional (Policy choice)** | Applies only if John Hay's SPP+, sensory rooms, and laundry/showers close without pre-funded replacement at QAE (or retention in a leased John Hay building). Drops to **`0.00`** if funded. |
-| **5. Receiving Spillover** | **`-0.015 SD` (`-0.17 mo`)** | **`7%`** | **Moderate (Brummet 2014; Gordon 2018)** | Brief Year 1–2 dip on receiving students; likely small in a planned transition with Year 1 co-principals. |
+| **1. Closure Displacement Shock** | **`-0.080 SD` (`-0.89 mo`)** | **`42%`** | **High in distressed closures; Moderate transferability to Queen Anne** | Anchored to Gordon et al. (2018, 49 Chicago closures: `-1.5` to `-2.0` mo, 4-yr math lag). **Skeptic's point:** Chicago closed deeply distressed schools with staff turmoil; moving QAE 0.6 miles to John Hay with **no teacher layoffs** and co-principals could plausibly cut this shock by 60–70% (to `-0.025 SD`). |
+| **2. Option / PBL Dilution** | **`-0.052 SD` (`-0.57 mo`)** | **`27%`** | **Low–Moderate (Institutional assumption)** | Unprotected `45%` retention assumes QAE's PBL teachers risk displacement when moving into John Hay. **Q&A update:** With **no teacher layoffs**, a written MOA could push PBL retention to `~90%` initially (cutting this drag to `-0.005 SD`), though `8–10%/yr` non-backfill still risks gradual drift. |
+| **3. SpEd Grade-Cohort Size Drag** | **`-0.042 SD` (`-0.46 mo`)** | **`22%`** | **Moderate (Single-state causal study)** | From Gershenson & Langbein (2015, *EEPA*, North Carolina grades 4–5: `-0.015 SD` per `+10` grade-cohort pupils for SpEd). **Skeptic's point:** Pooling John Hay's existing Focus + Extended Resource teams with QAE's Resource staff could offset part or all of this natural school-size penalty. |
+| **4. Receiving Spillover** | **`-0.017 SD` (`-0.19 mo`)** | **`9%`** | **Moderate (Brummet 2014; Gordon 2018)** | Brief Year 1–2 dip on John Hay welcoming peers; likely small in a planned transition with Year 1 co-principals. |
+| **5. Wraparound Disruption** | **`0.000 SD` (`0.00 mo`)** | **`0%`** | **Resolved by Site Choice** | Keeping John Hay open preserves existing SPP+ preschool, sensory rooms, and on-site laundry/showers with zero disruption. |
 
-### The Skeptic's Assumption Ladder (Where Does Merge-at-QAE Flip Positive?)
+### The Skeptic's Assumption Ladder (Where Does Merge-at-John-Hay Flip Positive?)
 
 Relaxing each contested negative assumption step-by-step (holding student attrition at `10%` and keeping US urban base split/PLC gains):
 
 | Ladder Step (Cumulative Relaxations) | Net 5-Yr Impact (Months / SD) | SpEd Cohort | Low-Inc / MV / ELL | QAE PBL Cohort | Verdict |
 | :-- | :--: | :--: | :--: | :--: | :-- |
-| **0. Base Case (Unprotected)** | **`-1.35 mo`** (`-0.121 SD`) | `-2.79 mo` | `-1.81 mo` | `-0.22 mo` | Clearly negative |
-| **1. + Q&A No-Layoffs / QAE Site** (`90%` PBL retention + funded wraparound retrofits) | **`-0.80 mo`** (`-0.072 SD`) | `-2.79 mo` | `-0.88 mo` | **`+0.57 mo`** | QAE PBL flips positive; aggregate still negative |
-| **2. + Skeptical of NC SpEd Size Penalty** (`sped_size_slope = 0`) | **`-0.34 mo`** (`-0.030 SD`) | `-0.61 mo` | `-0.88 mo` | `+0.57 mo` | Near zero / slightly negative |
-| **3. + Smooth Queen Anne Transition** (`disp_shock = -0.025 SD`, `recv = -0.005 SD`, `1.05x` subgroup mult) | **`+0.57 mo`** (`+0.051 SD`) | **`+0.63 mo`** | **`+0.54 mo`** | **`+0.86 mo`** | **Flips Net Positive across ALL cohorts** |
-| **4. + Binding Year 2 WSS Floor** (`0` splits return in Year 2) | **`+0.66 mo`** (`+0.059 SD`) | `+0.71 mo` | `+0.63 mo` | `+0.92 mo` | Modestly positive (~2.5 school days/yr) |
-| **5. Full Steelman** (Upper-bound split `+0.10 SD/yr` & PLC `+0.065 SD/yr`) | **`+2.59 mo`** (`+0.233 SD`) | `+1.97 mo` | `+2.62 mo` | `+3.19 mo` | Strong positive ceiling |
+| **0. Base Case (Unprotected at John Hay)** | **`-1.09 mo`** (`-0.098 SD`) | `-2.33 mo` | `+0.21 mo` | `-1.83 mo` | Aggregate negative; QAE PBL bears loss |
+| **1. + No Layoffs & 90% PBL MOA** | **`-0.62 mo`** (`-0.056 SD`) | `-2.33 mo` | `+0.21 mo` | `-0.82 mo` | Cuts QAE PBL loss by >1.0 mo; aggregate still negative |
+| **2. + Skeptical of NC SpEd Size Penalty** (`sped_size_slope = 0`) | **`-0.16 mo`** (`-0.014 SD`) | `-0.15 mo` | `+0.21 mo` | `-0.82 mo` | Near zero overall |
+| **3. + Smooth Queen Anne Transition** (`disp_shock = -0.025 SD`, `recv = -0.005 SD`, `1.05x` subgroup mult) | **`+0.61 mo`** (`+0.055 SD`) | **`+0.74 mo`** | **`+0.83 mo`** | **`+0.35 mo`** | **Flips Net Positive across ALL cohorts** |
+| **4. + Binding Year 2 WSS Floor** (`0` splits return in Year 2) | **`+0.70 mo`** (`+0.063 SD`) | `+0.83 mo` | `+0.92 mo` | `+0.40 mo` | Modestly positive (~2.5–3 school days/yr) |
+| **5. Full Steelman** (Upper-bound split `+0.10 SD/yr` & PLC `+0.065 SD/yr`) | **`+2.63 mo`** (`+0.237 SD`) | `+2.09 mo` | `+2.91 mo` | `+2.68 mo` | Strong positive ceiling |
 
 **Honest Synthesis for a Skeptical Parent:**
-- Whether Merge-at-QAE ends up **`-0.80 months`** or **`+0.66 months`** hinges overwhelmingly on **two empirical judgments**: (1) whether a planned Queen Anne merger with zero teacher layoffs avoids Chicago-style displacement trauma, and (2) whether pooling SpEd pathways offsets Gershenson & Langbein's elementary cohort-size penalty.
-- Even when you grant **every** skeptical relaxation (Step 4, smooth transition + zero SpEd size drag + zero PBL/wraparound loss + WSS floor), the expected test-score gain is still modest (**`+0.66 months` over 5 years**, or ~2.5 school days/year)—meaning **non-test operational trade-offs** (lunch waves at 10:15–10:50 AM, half the outdoor play space, childcare deficit, and Year 2 librarian dilution) remain decisive!
+- With the Dec 16 shift to **John Hay**, wraparound/kitchen/lunch-wave/play-space harms are largely avoided, and Low-Income/McKinney-Vento/ELL students stay positive (`+0.21` to `+0.92 mo`) across every step.
+- Whether **Merge at John Hay** ends up **`-0.62 months`** or **`+0.70 months`** hinges on **three things**: (1) a written MOA protecting QAE's PBL pedagogy/staffing past Year 1, (2) whether a planned Queen Anne transition with zero layoffs avoids Chicago-style displacement shock, and (3) whether pooling SpEd teams offsets Gershenson & Langbein's cohort-size drag.
+- Even when you grant **every** skeptical relaxation (Step 4), the expected test-score gain is **`+0.70 months` over 5 years** (~2.8 school days/year)—while **non-test-score gains** (teacher burnout/isolation relief, double-prep elimination, and annual roster flexibility) remain meaningful *provided* Year 2 attrition doesn't cross `8.5%` and re-introduce splits.
 
 ---
 
