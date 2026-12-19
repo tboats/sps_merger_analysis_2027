@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Reproduce all QAE, John Hay, and SPS historical enrollment CSVs and charts
+# (1990-91 through 2026-27, Pre-K excluded).
+#
+# Dependencies: Python 3.10+, requests, matplotlib, numpy
+#   pip install -r requirements.txt
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+echo "1/4 Fetching raw NCES CCD (1990-2024) + OSPI Report Card (2014-2025)..."
+python3 scripts/fetch_qae_johnhay_timeseries.py
+
+echo "2/4 Stripping Pre-K across all years and appending 2026-27 handout counts..."
+python3 scripts/build_k5_timeseries_1990_2026.py
+
+echo "3/4 Rendering 3-panel historical enrollment chart (1990-91 to 2026-27)..."
+python3 scripts/plot_k5_timeseries_1990_2026.py
+
+echo "4/4 Fetching & rendering K-5 grade-by-grade chart (2014-15 to 2025-26)..."
+python3 scripts/build_and_plot_by_grade.py
+
+echo "Done. Outputs:"
+ls -lh \
+  data/qae_johnhay_sps_enrollment_1990_2025.csv \
+  data/qae_johnhay_sps_k5_enrollment_1990_2026.csv \
+  data/qae_johnhay_by_grade_2014_2025.csv \
+  docs/assets/qae_johnhay_sps_k5_enrollment_1990_2026.png \
+  docs/assets/qae_johnhay_by_grade_2014_2025.png
