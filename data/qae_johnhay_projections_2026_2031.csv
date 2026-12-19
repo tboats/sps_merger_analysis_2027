@@ -1,7 +1,7 @@
-year,school_year,status_quo_rebound_2pct,status_quo_flat_0pct,status_quo_drift_neg2pct,status_quo_jh_flat,status_quo_qae_flat,status_quo_jh_drift_neg2pct,status_quo_qae_drift_neg2pct,merged_0pct_attrition,merged_10pct_attrition,merged_20pct_attrition,wss_split_return_threshold
-2026,2026–27,402,402,402,216,186,216,186,402,402,402,368
-2027,2027–28,410,402,394,216,186,212,182,402,362,322,368
-2028,2028–29,418,402,386,216,186,207,179,402,362,322,368
-2029,2029–30,427,402,378,216,186,203,175,402,362,322,368
-2030,2030–31,435,402,371,216,186,199,172,402,362,322,368
-2031,2031–32,444,402,363,216,186,195,168,402,362,322,368
+year,school_year,kc_births_lag5,proj_k_combined,sq_recent_jh,sq_recent_qae,sq_recent_combined,sq_stabilized_jh,sq_stabilized_qae,sq_stabilized_combined,merged_recent_0pct,merged_recent_10pct,merged_recent_20pct,merged_stabilized_0pct,merged_stabilized_10pct,wss_split_return_threshold
+2026,2026–27,23100,74,216,186,402,216,186,402,402,402,402,402,402,368
+2027,2027–28,22669,73,212,169,381,220,178,398,382,344,305,399,359,368
+2028,2028–29,22127,71,214,166,380,230,181,411,380,349,318,411,377,368
+2029,2029–30,22601,72,211,158,369,230,176,406,368,346,323,406,380,368
+2030,2030–31,22601,72,210,158,368,231,181,412,368,351,335,412,391,368
+2031,2031–32,22601,72,215,148,363,238,170,408,363,353,342,408,395,368

@@ -25,8 +25,8 @@ python3 scripts/build_and_plot_by_grade.py
 echo "5/6 Rendering WSS-implied classroom regime heatmap (2014-15 to 2026-27)..."
 python3 scripts/plot_classroom_regimes.py
 
-echo "6/6 Generating 5-year projection CSV & chart (2026-27 to 2031-32)..."
-python3 scripts/plot_projections_2026_2031.py
+echo "6/6 Running cohort-survival & birth-to-K projection model (2026-27 to 2031-32)..."
+python3 scripts/cohort_survival_projections.py
 
 echo "Done. Outputs:"
 ls -lh \
@@ -34,6 +34,8 @@ ls -lh \
   data/qae_johnhay_sps_k5_enrollment_1990_2026.csv \
   data/qae_johnhay_by_grade_2014_2025.csv \
   data/qae_johnhay_projections_2026_2031.csv \
+  data/qae_johnhay_projection_grades_2026_2031.csv \
+  data/qae_johnhay_cohort_params.json \
   docs/assets/qae_johnhay_sps_k5_enrollment_1990_2026.png \
   docs/assets/qae_johnhay_by_grade_2014_2025.png \
   docs/assets/qae_johnhay_classroom_regimes_2014_2026.png \
