@@ -1,6 +1,7 @@
 # Seattle Public Schools 2027–28 Proposed School Mergers: Quantitative Impact Model
 
-> **Interactive Shareable Report (GitHub Pages):** https://tboats.github.io/sps_merger_analysis_2027/
+> **2-Page Printable Board Brief & 2-Min Script:** https://tboats.github.io/sps_merger_analysis_2027/brief.html  
+> **Full Interactive Report & Appendix (GitHub Pages):** https://tboats.github.io/sps_merger_analysis_2027/
 
 An independent, open-source **Dual-Ledger Quantitative Impact Model** evaluating Seattle Public Schools' (SPS) proposed consolidation of **21 schools into 10 groupings** for 2027–28, with a flagship deep-dive on **Queen Anne Elementary (QAE) + John Hay Elementary** and a districtwide aggregate model across all 10 groupings (`4,604` directly modeled students; `5,711` total OSPI 2025–26 students across all 21 schools).
 

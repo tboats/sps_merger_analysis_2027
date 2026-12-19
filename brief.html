@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Page Board &amp; Community Brief: QAE → John Hay</title>
+  <meta name="description" content="Plain-English 2-page Board & Community Brief and 2-minute testimony script on Seattle Public Schools' Dec 16, 2026 proposal to merge Queen Anne Elementary into John Hay Elementary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --blue: #0b57a4;
+      --teal: #0d7a6f;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+      font-size: 13.8px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+    .toolbar a { color: #93c5fd; text-decoration: none; font-weight: 500; }
+    .toolbar a:hover { text-decoration: underline; }
+    .toolbar-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .btn {
+      background: #0d7a6f;
+      color: #fff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0f5132; }
+    .page {
+      width: 8.5in;
+      max-width: 96vw;
+      margin: 1.2rem auto;
+      background: var(--paper);
+      padding: 0.55in 0.6in;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.2rem;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.12;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .subhead {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--ink);
+    }
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      margin: 1.05rem 0 0.42rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .ask-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.85rem 1.05rem;
+      margin: 0.7rem 0 0.9rem;
+    }
+    .ask-box .ask-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .ask-box .ask-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+    .ask-box p { margin: 0.42rem 0 0; font-size: 0.86rem; color: #e2e8f0; }
+    .hero-quote {
+      border-left: 4px solid var(--teal);
+      background: var(--green-bg);
+      padding: 0.72rem 0.95rem;
+      border-radius: 0 6px 6px 0;
+      margin: 0.65rem 0 0.9rem;
+      font-size: 0.93rem;
+    }
+    .hero-quote strong { color: #064e3b; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin: 0.7rem 0 0.95rem;
+    }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      background: #f8fafc;
+    }
+    .kpi .k-lbl { font-size: 0.67rem; text-transform: uppercase; font-weight: 700; color: var(--soft); letter-spacing: 0.04em; }
+    .kpi .k-val { font-family: 'Outfit', sans-serif; font-size: 1.18rem; font-weight: 700; margin: 0.1rem 0; }
+    .kpi .k-sub { font-size: 0.73rem; color: var(--muted); line-height: 1.28; }
+    .neg { color: var(--red); }
+    .pos { color: var(--teal); }
+    .warn { color: var(--amber); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin: 0.4rem 0 0.75rem;
+    }
+    th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 0.46rem 0.55rem;
+      border-bottom: 1.5px solid var(--ink);
+      font-weight: 700;
+    }
+    td {
+      padding: 0.46rem 0.55rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    .fig-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem;
+      margin: 0.55rem 0 0.85rem;
+    }
+    .fig-wrap img { width: 100%; height: auto; display: block; }
+    .fig-cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.35; }
+    .cliff-box {
+      background: var(--amber-bg);
+      border: 1.5px solid #fcd34d;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      margin: 0.6rem 0 0.9rem;
+      font-size: 0.86rem;
+    }
+    .cond-grid { display: grid; gap: 0.48rem; margin: 0.5rem 0 0.9rem; }
+    .cond {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 0.6rem;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 0.52rem 0.7rem;
+      font-size: 0.83rem;
+    }
+    .cond-n {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--ink); color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cond strong { display: block; margin-bottom: 0.08rem; }
+    .script-box {
+      border: 1.5px solid var(--blue);
+      background: #eff6ff;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.8rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .script-box p { margin: 0.42rem 0; }
+    .script-box p:first-of-type { margin-top: 0.25rem; }
+    .footer-line {
+      margin-top: 0.85rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .footer-line a { color: var(--blue); text-decoration: none; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page {
+        width: auto; max-width: none; margin: 0; padding: 0.4in 0.45in;
+        box-shadow: none; border-radius: 0;
+      }
+    }
+    @media (max-width: 760px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .page { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div><strong>2-Page Board &amp; Community Brief</strong> · QAE → John Hay (Dec 16, 2026 Proposal)</div>
+    <div class="toolbar-actions">
+      <a href="index.html">← Full Interactive Appendix</a>
+      <button class="btn" onclick="window.print()">Print / Save 2-Page PDF</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <article class="page">
+    <div class="eyebrow">Seattle Public Schools 2027–28 Consolidation • Independent Parent Analysis • Dec 2026</div>
+    <h1>Merging Queen Anne Elementary into John Hay</h1>
+    <p class="subhead">
+      <strong>Two-Page Board &amp; Community Brief</strong> — Evaluating the December 16, 2026 proposal using live 2025–26 state OSPI data, SPS staffing formulas, and peer-reviewed education research. Technical model &amp; code: <a href="index.html">sps_merger_analysis_2027</a>.
+    </p>
+
+    <div class="ask-box">
+      <div class="ask-label">The Ask — Before the February 2027 Board Vote</div>
+      <div class="ask-text">Vote NO — or vote YES <em>only</em> with five binding, written commitments attached to this merger.</div>
+      <p>
+        Proposing <strong>John Hay</strong> as the home campus on Dec 16 was the right call: it keeps the lunchroom, full scratch kitchen, larger playground, preschool, sensory rooms, and family laundry/showers intact — protecting <strong>9 unhoused students, 29 SPP+ preschoolers, 30% low-income families, and 14% multilingual learners</strong> (avoiding ~2 months of lost learning compared to closing John Hay). But the district has not yet shown that the educational gains outweigh the disruption.
+      </p>
+    </div>
+
+    <div class="hero-quote">
+      <strong>The headline in one sentence:</strong> Under standard US education research, merging QAE into John Hay produces <strong>slightly negative academic outcomes over five years (-0.6 to -1.1 months of learning)</strong>. Even if you assume a smooth local transition with no trauma, no special education size penalty, and no lost split classes, the realistic gain caps at <strong>+0.7 months over five years — about 2.8 school days a year.</strong>
+      <br/><span style="font-size:0.8rem;color:#475569;">(Only if ending split classes were nearly 3× more effective than US studies show does the extreme upper bound reach +2.6 months over five years.)</span>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="k-lbl">Standard Research</div>
+        <div class="k-val neg">-1.1 to -0.6 mo</div>
+        <div class="k-sub">5-year net impact (unprotected vs. written PBL protection)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Smooth Transition</div>
+        <div class="k-val pos">+0.7 mo / 5 yr</div>
+        <div class="k-sub">~2.8 school days/year if zero trauma &amp; zero SpEd size drag</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Year 2 Split Cliff</div>
+        <div class="k-val warn">1 in 12 families</div>
+        <div class="k-sub">Past SPS closures lost up to <strong>1 in 5</strong> (~20%)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Budget Share</div>
+        <div class="k-val pos">&lt;1% of gap</div>
+        <div class="k-sub">~$0.7–$0.9M/yr vs. ~$87–$100M deficit (~6–9% districtwide)</div>
+      </div>
+    </div>
+
+    <h2>Five-Criteria Scorecard (In the District's Own Language)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">District Criterion</th>
+          <th style="width:54%;">What Happens Under QAE → John Hay</th>
+          <th style="width:22%;">Bottom Line</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Splits &amp; singletons</strong></td>
+          <td>7 split classes (5 John Hay, 2 QAE) and 4 singleton grades (QAE) drop to 0 in Year 1 — worth <strong>+1.03 months gross</strong> over 5 years. Real non-test benefits too: teachers get grade-level teammates (less burnout) and kids can be remixed across classrooms each year instead of locked in one K–5 cohort.</td>
+          <td><span class="badge b-green">Real Year 1 gain</span><br/><span style="font-size:0.74rem;color:#64748b;">Fragile in Year 2</span></td>
+        </tr>
+        <tr>
+          <td><strong>2. Specialists &amp; services</strong></td>
+          <td><strong>No per-pupil gain.</strong> Music stays <strong>0.5 FTE</strong>, now spread over ~400 kids instead of 216. QAE librarian access drops from <strong>1:207 → 1:287 (Year 1) → 1:453 (Year 2)</strong>. Nurses, counselors, and multilingual staff are omitted from district handouts.</td>
+          <td><span class="badge b-amber">Per-pupil dilution</span><br/><span style="font-size:0.74rem;color:#64748b;">Needs staffing floor</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. Equity &amp; high-needs kids</strong></td>
+          <td>Keeping John Hay open protects its <strong>9 unhoused students</strong> (vs. 2 at QAE), <strong>29 SPP+ preschoolers</strong>, and higher low-income/ELL shares. However, doubling grade size still hits <strong>special education students (-2.3 mo base)</strong>, and <strong>QAE becomes the displaced school</strong>, putting its PBL program at risk (<strong>-1.8 mo unprotected</strong>).</td>
+          <td><span class="badge b-amber">Mixed / site flip</span><br/><span style="font-size:0.74rem;color:#64748b;">Protects Hay; exposes QAE PBL</span></td>
+        </tr>
+        <tr>
+          <td><strong>4. Academic performance</strong></td>
+          <td><strong>SPS has published no projected academic estimate.</strong> Our open-source model gives -1.1 mo (unprotected), -0.6 mo (protected), +0.7 mo (smooth transition), and +2.6 mo only at the extreme edge of US research.</td>
+          <td><span class="badge b-red">No SPS estimate</span><br/><span style="font-size:0.74rem;color:#64748b;">Publish yours by Jan 9</span></td>
+        </tr>
+        <tr>
+          <td><strong>5. Fiscal savings</strong></td>
+          <td>Real money — <strong>not a budget solution.</strong> Closing one building saves roughly <strong>$0.7M–$0.9M/year</strong> ($3.3M–$4.3M over 5 years, including potential community/library leases) — <strong>under 1% of the ~$87M–$100M budget gap</strong>. All 10 mergers combined save ~$5.6M–$7.6M/year (~6–9% of the gap).</td>
+          <td><span class="badge b-green">Real, modest</span><br/><span style="font-size:0.74rem;color:#64748b;">~0.8% of gap</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="fig-wrap">
+      <img src="assets/qae-negative-drivers-and-assumption-ladder.png" alt="QAE to John Hay Drivers and Assumption Ladder" />
+      <div class="fig-cap">
+        <strong>Figure:</strong> Left: What drives the base -1.09 mo estimate for QAE → John Hay (10% student attrition). Right: Relaxing each contested assumption step by step — net impact flips positive at <strong>Step 3 (+0.61 mo)</strong> and reaches <strong>+0.70 mo</strong> with a Year 2 staffing floor (~2.8 school days/year).
+      </div>
+    </div>
+
+    <div class="footer-line">
+      <span>Data: Live 2025–26 WA OSPI Report Card (21/21 schools) &amp; SPS Gold/Purple Books</span>
+      <span>Page 1 of 2 • Continued on next page →</span>
+    </div>
+  </article>
+
+  <!-- PAGE 2 -->
+  <article class="page page-break">
+    <div class="eyebrow">Page 2 • Conditions for the February Vote &amp; Jan 9 Testimony</div>
+    <h2 style="margin-top:0.1rem;font-size:1.3rem;">The Attrition Cliff — In Families, Not Formulas</h2>
+    <div class="cliff-box">
+      <strong>If just 1 family in 12 leaves (~8.5% attrition) — and past Seattle school closures lost up to 1 in 5 (~20%) — the split-grade classrooms this merger exists to eliminate come right back in Year 2.</strong> At just <strong>1 family in 14 (~7.0%)</strong>, SPS's own staffing formula also eliminates the merged school's half-time assistant principal.
+    </div>
+
+    <h2>Five Binding Conditions Before Any YES Vote (Motion-Ready)</h2>
+    <div class="cond-grid">
+      <div class="cond">
+        <div class="cond-n">1</div>
+        <div>
+          <strong>Three-Year Staffing Floor (2027–28 through 2029–30)</strong>
+          Lock in zero split classes, a 0.5+ FTE assistant principal, and at least 1.0 FTE librarian and 1.0 FTE music — regardless of whether 1 in 12 or 1 in 7 families leave.
+        </div>
+      </div>
+      <div class="cond">
+        <div class="cond-n">2</div>
+        <div>
+          <strong>Written Union Agreement Protecting QAE's PBL Program Past Year 1</strong>
+          Because QAE is now the displaced school, "no layoffs" won't stop natural turnover (8–10%/yr non-backfill) from eroding PBL by Year 3. Lock ≥90% PBL-trained teacher retention, coaching, and program governance in writing.
+        </div>
+      </div>
+      <div class="cond">
+        <div class="cond-n">3</div>
+        <div>
+          <strong>Funded John Hay Facility Refresh + Reuse of Vacated QAE</strong>
+          Fund the ~$1.1M John Hay refresh (field/fence, accessibility, HVAC, classrooms) <em>before</em> September 2027 while keeping its scratch kitchen, SPP+, sensory rooms, and laundry/showers — and reuse QAE's 2019 building for licensed childcare, pre-K, or community lease.
+        </div>
+      </div>
+      <div class="cond">
+        <div class="cond-n">4</div>
+        <div>
+          <strong>Extra Special Education Support for Doubled Grade Cohorts</strong>
+          Doubling each grade from ~33 to ~67 students is the largest narrow-group academic risk (-2.3 mo base). Pair pooled Focus and Extended Resource programs with added co-teaching and paraeducator support.
+        </div>
+      </div>
+      <div class="cond">
+        <div class="cond-n">5</div>
+        <div>
+          <strong>Close the 31–43 Seat Childcare Gap Before Spring Enrollment</strong>
+          Doubling headcount without expanding licensed before/after-school childcare forces working families out of SPS — directly pushing enrollment over the 1-in-12 Year 2 split-class cliff.
+        </div>
+      </div>
+    </div>
+
+    <h2>2-Minute Spoken Testimony Script (Community Meeting / Jan 9 Hearing)</h2>
+    <div class="script-box">
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#1e40af;margin-bottom:0.25rem;">~270 Words • Reads in ~1 min 55 sec at a calm speaking pace</div>
+      <p>Good evening, Directors and Superintendent Shuldiner. I'm a parent at Queen Anne Elementary, and I built an open-source model using live state OSPI data, SPS's own staffing formulas, and peer-reviewed education research to test the case for merging QAE and John Hay.</p>
+      <p>First, thank you for proposing on December 16 to house the merger at <strong>John Hay</strong>. That flip matters. It protects the lunchroom, the scratch kitchen, the playground, 29 SPP+ preschoolers, and 9 unhoused students at John Hay rather than 2 at QAE. In our model, that choice alone avoids roughly two months of harm for low-income and multilingual students.</p>
+      <p>Second, the district's core argument is that ending split and singleton classes will improve educational outcomes. On the positive side, <strong>there are real non-test benefits</strong>: teachers get same-grade teammates instead of burning out alone, and kids aren't locked into the same classroom cohort from kindergarten to fifth grade.</p>
+      <p>But on academics, the numbers are humbling. Under standard US research, merging produces <strong>slightly negative outcomes over five years — about half a month to a full month lost</strong> — once transition disruption and larger special education cohorts are counted. Even if we assume a smooth transition with zero disruption and no special ed penalty, the realistic gain caps at <strong>about two and a half to three school days a year.</strong></p>
+      <p>Meanwhile, the gains are fragile. <strong>If just one family in twelve leaves — and past Seattle closures saw up to one in five — the district's own staffing formula brings split classes right back in year two.</strong> And the savings, roughly $700,000 to $900,000 a year, are real money, but less than one percent of a hundred-million-dollar budget gap.</p>
+      <p>So my ask is simple: <strong>please publish the district's own projected academic impact before you vote — and do not vote yes on this merger without binding, multi-year commitments</strong> on staffing floors, special education support, licensed childcare, John Hay facility funding, and written protection for QAE's project-based learning teachers past year one. Thank you.</p>
+    </div>
+
+    <div class="hero-quote" style="margin-top:0.85rem;margin-bottom:0;background:#f8fafc;border-left-color:#0f172a;">
+      <strong>One-line hallway / community meeting version:</strong> <em>"Moving to John Hay protects our highest-needs kids — that's the right call — but even in a smooth transition, ending splits adds about three school days a year, and if just 1 in 12 families leave, split classes come right back in year two. Don't vote yes without a three-year staffing floor and PBL protection."</em>
+    </div>
+
+    <div class="footer-line">
+      <span>Full interactive appendix, data &amp; code: <a href="https://github.com/tboats/sps_merger_analysis_2027" target="_blank">github.com/tboats/sps_merger_analysis_2027</a></span>
+      <span>Page 2 of 2 • Independent Analysis</span>
+    </div>
+  </article>
+
+</body>
+</html>
