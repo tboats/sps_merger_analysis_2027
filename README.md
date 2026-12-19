@@ -1,6 +1,7 @@
 # Seattle Public Schools 2027–28 Proposed School Mergers: Quantitative Impact Model
 
 > **2-Page Printable Board Brief & 2-Min Script:** https://tboats.github.io/sps_merger_analysis_2027/brief.html  
+> **9-Study Closure Literature Review & 4 Plots:** https://tboats.github.io/sps_merger_analysis_2027/literature-review.html  
 > **Full Interactive Report & Appendix (GitHub Pages):** https://tboats.github.io/sps_merger_analysis_2027/
 
 An independent, open-source **Dual-Ledger Quantitative Impact Model** evaluating Seattle Public Schools' (SPS) proposed consolidation of **21 schools into 10 groupings** for 2027–28, with a flagship deep-dive on **Queen Anne Elementary (QAE) + John Hay Elementary** and a districtwide aggregate model across all 10 groupings (`4,604` directly modeled students; `5,711` total OSPI 2025–26 students across all 21 schools).
@@ -30,8 +31,9 @@ An independent, open-source **Dual-Ledger Quantitative Impact Model** evaluating
 ## Repository Structure
 
 - `index.html`, `style.css`, `model_data.js` — Publication-grade interactive web report (works on GitHub Pages and offline).
-- `assets/` — 6 high-DPI analytical PNG charts embedded in the report.
-- `docs/` — Complete 7-document Markdown analysis suite ([Executive Summary](./docs/executive-summary.md), [Context & Framework](./docs/context-and-framework.md), [Literature Meta-Analysis](./docs/literature-meta-analysis.md), [QAE & John Hay Deep-Dive](./docs/qae-john-hay-deep-dive.md), [Narrow-Group Equity & Break-Even](./docs/narrow-group-equity-and-breakeven.md), [Districtwide Model](./docs/districtwide-aggregate-model.md), [Methodology & Data Sources](./docs/methodology-and-data-sources.md)).
+- `literature-review.html` — Standalone 9-study school-closure literature review page + May 2026 Stanford fiscal SDID callout, 4 embedded charts (PNG + SVG), and SPS parameter audit.
+- `assets/` — 6 model PNG charts + 4 literature-review PNG/SVG chart pairs.
+- `docs/` — Complete Markdown analysis suite incl. [Closure Literature Review](./docs/closure-literature-review.md) (`data/literature_studies.csv`, `scripts/plot_literature_review.py`).
 - `data/` — Live 2025–26 OSPI Washington State Report Card data (`data.wa.gov` datasets `wvqy-yp3m` & `fusr-6kv7`), SPS Dec 7 handouts, WSS staffing formulas, peer-reviewed literature parameters, and `model-outputs.json`.
 - `scripts/` — Reproducible Python data ingestion, Dual-Ledger simulation, break-even solver, and chart generation scripts.
 - `tests/test-models.py` — Unit tests (`9/9` passing).

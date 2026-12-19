@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K–12 School Closures &amp; Consolidations: Literature Review — SPS 2027–28</title>
+  <meta name="description" content="Verified synthesis of 9 core quasi-experimental school closure studies (Chicago, Texas, Michigan, Ohio, Philadelphia, NYC, New Orleans/Baton Rouge, Chile) plus Stanford's May 2026 California fiscal study." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .flag-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.16rem 0.45rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .flag-exact { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .flag-nose { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .flag-dir { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .flag-sec { background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; }
+    .lit-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 960px; }
+    .lit-table th, .lit-table td { padding: 0.58rem 0.65rem; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+    .lit-table th { background: #f8fafc; font-weight: 700; color: var(--ink); position: sticky; top: 0; border-bottom: 2px solid var(--border-strong); }
+    .lit-table tr:hover td { background: #fafcff; }
+    .callout-fiscal {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+    .callout-fiscal h3 { margin: 0 0 0.45rem; color: #92400e; font-size: 1.06rem; }
+    .download-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .dl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink) !important;
+      text-decoration: none !important;
+    }
+    .dl-pill:hover { background: var(--surface-alt); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="index.html">🏫 SPS 2027–28 Merger Analysis</a>
+      <div class="nav-links">
+        <a href="index.html">← Full Report</a>
+        <a href="brief.html" style="background:#ecfdf5;color:#065f46;font-weight:700;">📄 2-Page Brief</a>
+        <a href="#takeaway">Takeaway</a>
+        <a href="#evidence">Study Table</a>
+        <a href="#figures">4 Figures</a>
+        <a href="#fiscal">2026 Fiscal Study</a>
+        <a href="#calibration">SPS Calibration</a>
+      </div>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Empirical Literature Review • 9 Core Studies + Stanford 2026 Fiscal Study</div>
+      <h1>What Does Quasi-Experimental Research Actually Say About Closing K–12 Schools?</h1>
+      <p class="hero-lead">
+        A primary-source synthesis across U.S. districts and Chile—testing whether closure effects are consistent across settings, separating <strong>short-run test scores</strong> from <strong>receiving-school spillovers, attendance, discipline, and long-run attainment/earnings</strong>, and stress-testing the displacement assumptions behind our <strong>QAE → John Hay</strong> merger model.
+      </p>
+      <div class="hero-meta-strip">
+        <span class="meta-pill">📚 <strong>9 core studies</strong> (4 primary PDFs verified w/ tables)</span>
+        <span class="meta-pill">🧪 Strict grounding: <strong>zero invented SEs or CIs</strong></span>
+        <span class="meta-pill">🐍 Reproducible Python CSV → PNG/SVG pipeline</span>
+        <span class="meta-pill">🏛️ Includes <strong>Pearman (May 2026)</strong> CA fiscal SDID</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Short-Run Heterogeneity</div>
+          <div class="kpi-value warn">I² = 96.4%</div>
+          <div class="kpi-sub">6 sig. negative, 1 null, 5 sig. positive across 12 primary-PDF estimates (Q = 194.6, df = 7). Driver &amp; destination quality dominate.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Declining-Enrollment Dips</div>
+          <div class="kpi-value neg">−0.03 to −0.11 SD</div>
+          <div class="kpi-sub">Texas fades out by Year 3 (−0.033 / −0.034 SD Y1–2 → +0.011 / −0.003); Chicago math lag persists 4 yrs (−0.108* SD).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Long-Run Penalties (TX)</div>
+          <div class="kpi-value neg">−$793/yr***</div>
+          <div class="kpi-sub">Ages 25–27 earnings loss (SE $205; N = 155,660), plus −1.0 pp HS grad, −1.2 pp college enroll, &amp; +0.63*** discipline days.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SPS Steelman Check</div>
+          <div class="kpi-value pos">−0.025 SD</div>
+          <div class="kpi-sub">More favorable than even Texas's statewide average (−0.033 to −0.044 SD)—confirming base-to-steelman verdict holds.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Takeaway -->
+    <section id="takeaway">
+      <div class="section-kicker">01 • Executive Takeaway</div>
+      <h2>There Is No Universal "Closure Effect" — Why Schools Close &amp; Where Kids Land Decides the Sign</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-top:0;">Where the Literature Agrees</h3>
+          <ul style="font-size:0.89rem;color:var(--ink-muted);padding-left:1.1rem;margin:0;">
+            <li><strong>Short-run dips of ~−0.03 to −0.11 SD</strong> are common in Years 1–2 without clear school-quality upgrades.</li>
+            <li><strong>Announcement-year disruption is real:</strong> Chicago fell <code>−0.067**</code> to <code>−0.123** SD</code> <em>before</em> buildings closed.</li>
+            <li><strong>Destination-school quality dominates upside:</strong> Positive studies move kids from failing schools into much higher-growth options.</li>
+            <li><strong>Non-test-score harms skew negative:</strong> Discipline, attrition, retention, graduation, and earnings risks persist beyond test scores.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Where the Literature Diverges</h3>
+          <ul style="font-size:0.89rem;color:var(--ink-muted);padding-left:1.1rem;margin:0;">
+            <li><strong>Persistence:</strong> Texas demographic closures fade out by Year 3 (<code>+0.010</code> M / <code>+0.006</code> R); Chicago's math lag persists through Year 4 (<code>−0.108* SD</code>).</li>
+            <li><strong>Receiving spillovers:</strong> Negative in Philadelphia (<code>−0.04/−0.06 SD</code>) and Chicago ISAT reading (<code>−0.085**</code>), yet null in NYC &amp; Engberg (2012).</li>
+            <li><strong>Overall sign:</strong> Positive in accountability upgrades (Ohio, NOLA elem.) vs. sharply negative in distressed urban / Baton Rouge HS closures.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">What It Means for SPS</h3>
+          <p style="font-size:0.89rem;color:var(--ink-muted);margin:0 0 0.7rem;">
+            Our model's <strong>Base displaced shock (−0.075 SD)</strong> sits squarely between Texas (<code>−0.033 to −0.044 SD</code>) and Chicago (<code>−0.096 to −0.105 SD</code>). Because QAE → John Hay has <strong>no measured receiving-school upgrade</strong> and a <strong>~45% incoming share</strong>, keeping −0.075 SD as the conservative base midpoint is defensible—and our <strong>Steelman (−0.025 SD) already assumes smoother transitions than even Texas</strong>.
+          </p>
+          <div class="download-bar">
+            <a class="dl-pill" href="data/literature_studies.csv" download>⬇ literature_studies.csv</a>
+            <a class="dl-pill" href="scripts/plot_literature_review.py" download>⬇ plot_literature_review.py</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Synthesis -->
+    <section id="figures">
+      <div class="section-kicker">02 • Visual Synthesis (4 Reproducible Figures)</div>
+      <h2>Short-Run Effect Sizes, Multi-Year Persistence, Outcome Matrix &amp; SPS Context</h2>
+
+      <div class="figure-card">
+        <img src="assets/lit-forest-short-run-sd.png" alt="Forest plot of short-run displaced student test scores across K-12 closure studies" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure L1 (Forest Plot):</strong> Verified primary-PDF short-run displaced test-score estimates ordered by effect size and coded by closure driver. Filled markers show published 95% CIs; hollow markers (†) denote exact primary-report estimates where SEs were omitted (Gordon et al. 2018). Shaded yellow band = SPS model Year 1 displaced assumption (<code>−0.075 SD</code> Base to <code>−0.025 SD</code> Steelman). <a href="assets/lit-forest-short-run-sd.svg" target="_blank">Open vector SVG →</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/lit-event-study-overlay.png" alt="Dynamic event study overlay comparing Chicago, Texas, and Ohio Big Eight" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure L2 (Fade-Out vs. Persistence):</strong> Normalized event-study trajectories (<code>t = −1</code> final/announcement year, <code>t = 0</code> Year 1 post-closure). Kim (2024) and Carlson &amp; Lavertu (2015) omit <code>t = −1</code> as reference (<code>0.000</code>), whereas Gordon et al. (2018) measures the 2012–13 Spring−Fall announcement-year drop directly. Texas recovers by Year 3; Chicago's math lag persists through Year 4. <a href="assets/lit-event-study-overlay.svg" target="_blank">Open vector SVG →</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/lit-multi-outcome-matrix.png" alt="Multi-outcome consistency matrix across 9 core studies and 8 domains" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure L3 (Multi-Outcome Consistency Matrix):</strong> Nine core studies × eight outcome domains. Red = stat. sig. negative (harm/cost), amber = null/mixed/conditional, green = stat. sig. positive (gain), gray = not studied. Non-test-score columns frequently reveal costs even when short-run test scores recover. <a href="assets/lit-multi-outcome-matrix.svg" target="_blank">Open vector SVG →</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/lit-qae-hay-context-panel.png" alt="Contextualization panel showing where QAE to John Hay sits relative to closure studies" onclick="openLightbox(this.src)" />
+        <div class="figure-caption">
+          <strong>Figure L4 (Where Does QAE → John Hay Sit?):</strong> Panel A plots displaced-school FRPL share against destination-minus-origin quality gap (Δ quality). Panel B contrasts five implementation moderators. QAE → John Hay has favorable poverty, distance (<code>~0.6 mi</code>), and cohort intactness, mixed staffing/announcement risk, and <em>no</em> measured receiving-school upgrade offset (WA OSPI does not publish school-level VAM; y-anchor is illustrative). <a href="assets/lit-qae-hay-context-panel.svg" target="_blank">Open vector SVG →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fiscal Callout -->
+    <section id="fiscal">
+      <div class="section-kicker">03 • Recent Fiscal Evidence (May / June 2026)</div>
+      <div class="callout-fiscal">
+        <h3>Stanford <em>Getting Down to Facts III</em> — <a href="https://gettingdowntofacts.com/reports/fiscal-consequences-school-closures-california-evidence-statewide-synthetic-difference-differences-design" target="_blank" rel="noopener">Pearman (May 2026)</a>: "Closing a School Doesn't Automatically Balance a Budget"</h3>
+        <p style="font-size:0.9rem;color:#78350f;margin:0 0 0.6rem;">
+          Covered via <em>Education Week</em> (June 2026), Francis A. Pearman II applies a synthetic difference-in-differences (SDID) design across <strong>all California public school districts (2011–2019; ~796 districts/yr, N = 7,164 district-years)</strong>:
+        </p>
+        <ul style="font-size:0.88rem;color:#78350f;margin:0;padding-left:1.2rem;">
+          <li><strong>No net fiscal gain:</strong> Per-pupil expenditures fell <strong>−$447.30</strong> (SE $387.86, ns), almost identically offset by per-pupil revenues falling <strong>−$432.70</strong> (SE $443.78, ns) → funding deficit change <strong>−$70.46</strong> (SE $204.62, ns); balanced-budget indicator +0.03 (SE 0.05, ns).</li>
+          <li><strong>Urban subgroup (N = 1,026):</strong> Expenditures fell <strong>−$1,224.10*</strong> (SE $489.55), revenues fell <strong>−$844.88***</strong> (SE $251.88) → deficit change −$386.84 (ns).</li>
+          <li><strong>Mechanism (Table 4):</strong> Closures drove an average loss of <strong>−287.67* students</strong> (SE 137.27) while leaving <strong>teachers (+0.78, SE 9.87)</strong>, <strong>principals (+1.90, SE 1.41)</strong>, and <strong>total staff (+22.15, SE 18.40)</strong> statistically unchanged.</li>
+          <li><strong>Why this matters for SPS:</strong> Because SPS commits to <strong>no teacher layoffs</strong> (relying on 8–10%/yr natural attrition), California's flat-staffing trap is directly analogous: if student attrition outpaces non-backfill exits, net savings shrink sharply.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Evidence Table -->
+    <section id="evidence">
+      <div class="section-kicker">04 • Verified Study-by-Study Evidence Table</div>
+      <h2>Primary-Source Estimates &amp; Grounding Flags</h2>
+      <p class="section-intro">
+        Every cell distinguishes exact table values from abstract ranges, secondary summaries, and paywalled directional abstracts. <strong>Two citation corrections vs. prior drafts:</strong> (1) <em>Bifulco &amp; Schwegman (2020)</em> appeared in <em>Journal of Policy Analysis and Management</em> (39(1):96–130), not <em>Education Finance and Policy</em>; (2) <em>Gordon et al. (2018)</em> evaluates <strong>47 closed elementary schools</strong> in its impact model (49 total closed/consolidated citywide).
+      </p>
+      <div class="card" style="padding:0;overflow-x:auto;">
+        <table class="lit-table">
+          <thead>
+            <tr>
+              <th>Study &amp; Venue</th>
+              <th>Sample &amp; Driver</th>
+              <th>Short-Run Displaced (SD)</th>
+              <th>Receiving Spillover</th>
+              <th>Attendance / Discipline</th>
+              <th>Long-Run / Mobility</th>
+              <th>Grounding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://consortium.uchicago.edu/sites/default/files/2018-10/School%20Closings%20in%20Chicago-May2018-Consortium.pdf" target="_blank" rel="noopener"><strong>Gordon et al. (2018)</strong></a><br><span style="color:var(--ink-soft);">UChicago Consortium</span></td>
+              <td>Chicago 2013; 47 closed elem., 48 welcoming; 10,708 displaced K–7 (95% FRPL)<br><em>Enrollment / fiscal</em></td>
+              <td><strong>Y0:</strong> ISAT −0.107*** M / −0.067** R; NWEA Spr−Fall −0.123** M / −0.109** R<br><strong>Y1:</strong> ISAT −0.105** M / −0.085** R; NWEA −0.096* M / −0.038 ns R<br><strong>Y4:</strong> NWEA −0.108* M / −0.045 ns R</td>
+              <td>Y1 ISAT: −0.085** R / −0.063 ns M<br>Y1 NWEA: −0.011 ns R / +0.006 ns M</td>
+              <td>Absences +0.05 ns; Susp. −0.02 ns (Y1)<br>Core GPA: Y3 −0.088*, Y4 −0.114**</td>
+              <td>Welcoming transfer Fall '13: +4.7* pp (+12*** pp relocated; +3 pp ns stayed)</td>
+              <td><span class="flag-badge flag-nose">Exact, SE not pub.</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://edworkingpapers.com/sites/default/files/ai24-963.pdf" target="_blank" rel="noopener"><strong>Kim (2024)</strong></a><br><span style="color:var(--ink-soft);">EdWorkingPaper 24-963</span></td>
+              <td>Texas 1998–2015; 470 closed (324 SR-only, 146 SR+LR); 61,151 test / 122,911 beh. / 24,221 LR (63% FRPL)<br><em>90% demo/fiscal; 3% low-perf.</em></td>
+              <td><strong>Y1–2:</strong> Math <strong>−0.033***</strong> (0.010), Rdg <strong>−0.034***</strong> (0.007)<br><strong>Y3–4:</strong> Math +0.011 (0.011 ns), Rdg −0.003 (0.009 ns)<br><em>Excl. address-reuse: &gt;−0.05 SD</em></td>
+              <td>Raw pre-post (Table A.2, no ctrl): Math −0.028 (p&lt;0.001), Rdg −0.018 (p=0.002)</td>
+              <td>Absence Y1–2: +0.132* (0.077) d; Y3–4 ns<br>Discipline Y1–2: +0.362*** (0.091) d; Y3–4: <strong>+0.634***</strong> (0.114) d (+26%)</td>
+              <td>Ages 25–27 (N=155,660): HS −1.0 pp** (0.4), Coll. −1.2 pp*** (0.4), BA −0.7 pp*** (0.3), Emp. −0.7 pp* (0.4), <strong>Earnings −$793***</strong> ($205)</td>
+              <td><span class="flag-badge flag-exact">Exact + SE</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://doi.org/10.1016/j.jpubeco.2014.06.010" target="_blank" rel="noopener"><strong>Brummet (2014)</strong></a><br><span style="color:var(--ink-soft);"><em>JPubE</em> 119:108–124</span></td>
+              <td>Michigan; 200+ closures<br><em>Mixed (enrollment &amp; perf.)</em></td>
+              <td><em>Directional:</em> No persistent harm on avg.; gains from closing low-perf. schools</td>
+              <td><em>Directional:</em> Modest negative spillover on receiving peers</td>
+              <td>Not studied</td>
+              <td>Not studied</td>
+              <td><span class="flag-badge flag-dir">Paywalled / Dir.</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://doi.org/10.1016/j.jue.2011.10.001" target="_blank" rel="noopener"><strong>Engberg et al. (2012)</strong></a><br><span style="color:var(--ink-soft);"><em>JUE</em> 71(2):189–203</span></td>
+              <td>Shrinking urban U.S. district<br><em>Declining enrollment</em></td>
+              <td><em>Directional:</em> Adverse unless moved to higher-VAM schools</td>
+              <td><em>Directional:</em> Null (no adverse spillover)</td>
+              <td><em>Directional:</em> Initial attendance dip fades after Y1</td>
+              <td>Not studied</td>
+              <td><span class="flag-badge flag-dir">Paywalled / Dir.</span></td>
+            </tr>
+            <tr>
+              <td><a href="http://edex.s3-us-west-2.amazonaws.com/publication/pdfs/School%20Closures%20and%20Student%20Achievement%20Report%20website%20final.pdf" target="_blank" rel="noopener"><strong>Carlson &amp; Lavertu (2015)</strong></a> + <a href="https://doi.org/10.1016/j.jue.2016.07.001" target="_blank" rel="noopener"><strong>2016</strong></a><br><span style="color:var(--ink-soft);">Fordham / <em>JUE</em> 95:31–48</span></td>
+              <td>Ohio 2006–12; 120 Big 8 district (~17k displaced) &amp; 78 charter (~5.2k)<br><em>Mixed / Accountability</em></td>
+              <td><strong>Big 8 Y1:</strong> M +0.025*** (0.004), R +0.039*** (0.004); Y3 +0.065***/+0.073***<br><strong>Charter Y1:</strong> M +0.079*** (0.009), R +0.052*** (0.010)<br><strong>2016 RDD:</strong> +0.2 to +0.3 SD</td>
+              <td>Not studied</td>
+              <td>Not studied</td>
+              <td>Non-Big 8 (range): Y1 M −0.035* to 0.000, R −0.018* to +0.006*</td>
+              <td><span class="flag-badge flag-exact">Exact + SE (2015)</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.sciencedirect.com/science/article/pii/S0272775718302693" target="_blank" rel="noopener"><strong>Steinberg &amp; MacDonald (2019)</strong></a><br><span style="color:var(--ink-soft);"><em>EER</em> 69:25–60</span></td>
+              <td>Philadelphia 2011–13; 20 closed, 3,800+ displaced<br><em>Mixed (low-perf. &amp; under-enrolled)</em></td>
+              <td><em>Directional:</em> Null avg.; gains only in higher-perf. schools w/ low displaced share</td>
+              <td>Y2 (<a href="https://fordhaminstitute.org/national/commentary/effects-school-closures-philadelphia" target="_blank" rel="noopener">Fordham 2019</a>): Math <strong>−0.04 SD</strong>, ELA <strong>−0.06 SD</strong></td>
+              <td>Absences &amp; OSS rose w/ distance (<strong>+5% OSS days/mile</strong>)</td>
+              <td>Not studied</td>
+              <td><span class="flag-badge flag-sec">Secondary, no SE</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://doi.org/10.1002/pam.22140" target="_blank" rel="noopener"><strong>Bifulco &amp; Schwegman (2020)</strong></a><br><span style="color:var(--ink-soft);"><em>JPAM</em> 39(1):96–130</span></td>
+              <td>NYC middle schools<br><em>Low-perf. accountability</em></td>
+              <td><em>Directional:</em> Low-perf. enrolled harmed; high-perf. &amp; future cohorts gained in math</td>
+              <td><em>Directional:</em> Null (no receiving harm)</td>
+              <td>Not studied</td>
+              <td>Future cohorts redirected to better schools benefit</td>
+              <td><span class="flag-badge flag-dir">Paywalled / Dir.</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://educationresearchalliancenola.org/files/publications/Bross-Harris-Liu-The-Effects-of-Performance-Based-School-Closure-and-Charter-Takeover-on-Student-Performance.pdf" target="_blank" rel="noopener"><strong>Bross, Harris &amp; Liu (2016)</strong></a><br><span style="color:var(--ink-soft);">ERA NOLA (rev. 2023 <em>EER</em>)</span></td>
+              <td>Louisiana; 16 NOLA elem. (92% FRPL), 7–10 NOLA HS, 5 BR HS<br><em>Low-perf. accountability</em></td>
+              <td><strong>NOLA Elem. Y2:</strong> Math <strong>+0.352***</strong> (0.060); pure closure +0.449*** (0.155)<br><strong>BR HS Y2:</strong> Math <strong>−0.279*</strong> (0.139)<br><strong>NOLA HS:</strong> +0.327 (0.261 ns)</td>
+              <td>Not studied</td>
+              <td>Not studied</td>
+              <td>BR HS Grad: <strong>−10.9 pp**</strong> (4.5)<br>NOLA HS Grad: +23.8 pp*** TM (+4.2 ns NT); phase-outs &gt; abrupt (dir.)</td>
+              <td><span class="flag-badge flag-exact">Exact + SE</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://doi.org/10.1016/j.econedurev.2018.05.003" target="_blank" rel="noopener"><strong>Grau, Hojman &amp; Mizala (2018)</strong></a><br><span style="color:var(--ink-soft);"><em>EER</em> 65:1–17</span></td>
+              <td>Chile voucher system (2002–11)<br><em>Market-driven exit</em></td>
+              <td>Not studied</td>
+              <td>Not studied</td>
+              <td>Not studied</td>
+              <td>HS dropout: <strong>+1.8 to +2.5 pp</strong> (+49–68%); 5th-gr retention: <strong>+3.9 to +4.4 pp</strong></td>
+              <td><span class="flag-badge flag-dir">Abstract range</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Calibration -->
+    <section id="calibration">
+      <div class="section-kicker">05 • SPS Model Parameter Audit</div>
+      <h2>Should We Adjust Our Base-Case Displacement Shock?</h2>
+      <div class="card">
+        <div class="table-wrap" style="overflow-x:auto;">
+          <table class="lit-table" style="min-width:720px;">
+            <thead>
+              <tr>
+                <th>SPS Model Parameter</th>
+                <th>Current Value (<code>literature-parameters.json</code>)</th>
+                <th>Verified Literature Benchmark</th>
+                <th>Assessment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Displaced Y1 Peak</strong></td>
+                <td><strong>Base −0.075 SD</strong><br>Low −0.030 · High −0.130<br><strong>Steelman −0.025 SD</strong></td>
+                <td>Texas: <strong>−0.033 to −0.044 SD</strong> (&gt;−0.05 excl. coding closures)<br>Chicago: <strong>−0.096 to −0.105 SD</strong> (Y0 −0.123)</td>
+                <td><strong>Keep −0.075 SD Base midpoint.</strong> A Texas-calibrated sensitivity (−0.040 SD fading Y3) narrows losses toward neutral, while our existing <strong>Steelman (−0.025 SD) already beats even Texas</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>5-Year Decay Path</strong></td>
+                <td><code>[1.00, 0.60, 0.35, 0.15, 0.00]</code></td>
+                <td>Texas fades by Y3; Chicago math persists through Y4</td>
+                <td><strong>Well-bracketed</strong> midway between rapid fade-out and multi-year persistence.</td>
+              </tr>
+              <tr>
+                <td><strong>Receiving Spillover</strong></td>
+                <td><strong>Base −0.025 SD</strong><br>Low 0.00 · High −0.055<br><strong>Steelman −0.005 SD</strong></td>
+                <td>Phila Y2: <strong>−0.04 M / −0.06 ELA</strong><br>Chicago Y1: <strong>−0.085** ISAT R</strong> (NWEA ns)<br>TX raw: −0.028 · NYC/Engberg: null</td>
+                <td><strong>Conservative / slightly understated</strong> given John Hay's ~45% incoming QAE share (above Phila's ~25% high-concentration tier).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0.9rem 0 0;font-size:0.9rem;color:var(--ink-muted);">
+          <strong>Bottom line:</strong> We leave published headline outputs unchanged rather than tuning parameters silently. Even under a smooth, better-than-Texas transition (−0.025 SD) with zero PBL loss, 5-year test-score gains cap around <strong>+0.61 to +0.70 months (~2.5–3 school days/year)</strong>. The binding operational conditions on the <a href="brief.html">2-Page Board Brief</a> matter far more than squeezing another 0.01 SD from the displacement assumption.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>SPS 2027–28 Merger Impact Model — Literature Review</h4>
+        <p style="margin:0;">All numeric estimates verified against primary PDFs or explicitly flagged. Reproduce figures locally via <code>python3 scripts/plot_literature_review.py</code>.</p>
+      </div>
+      <div>
+        <h4>Report Navigation</h4>
+        <p style="margin:0;line-height:1.8;">
+          <a href="index.html">Full Interactive Report</a> ·
+          <a href="brief.html">2-Page Board Brief &amp; Script</a> ·
+          <a href="https://github.com/tboats/sps_merger_analysis_2027/blob/main/docs/closure-literature-review.md" target="_blank">Markdown Review</a> ·
+          <a href="data/literature_studies.csv">Download CSV</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Enlarged literature review chart" />
+  </div>
+  <script>
+    function openLightbox(src) {
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = src;
+      lb.classList.add("open");
+    }
+  </script>
+</body>
+</html>
