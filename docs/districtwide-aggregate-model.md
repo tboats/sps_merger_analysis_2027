@@ -16,12 +16,12 @@ order: 6
 
 | Districtwide Metric (10 Groupings, `4,604` Modeled Students) | `0%` Attrition | **`10%` Attrition (Base)** | `20%` Attrition |
 | :-- | :--: | :--: | :--: |
-| **Enrollment-Weighted Base 5-Yr Academic Net** | `-1.22 mo` (`-0.110 SD`) | **`-1.12 mo`** (`-0.100 SD`) | `-1.07 mo` (`-0.096 SD`) |
-| **Monte Carlo `P10` to `P90` Range** | `-1.70` to `-0.75 mo` | **`-1.58` to `-0.67 mo`** | `-1.51` to `-0.65 mo` |
+| **Enrollment-Weighted Base 5-Yr Academic Net** | `-1.19 mo` (`-0.107 SD`) | **`-1.08 mo`** (`-0.098 SD`) | `-1.04 mo` (`-0.093 SD`) |
+| **Monte Carlo `P10` to `P90` Range** | `-1.67` to `-0.72 mo` | **`-1.54` to `-0.63 mo`** | `-1.47` to `-0.63 mo` |
 | **Steelmanned Upper Bound (5-Yr)** | `+1.17 mo` (`+0.105 SD`) | **`+1.17 mo`** (`+0.105 SD`) | `+1.02 mo` (`+0.092 SD`) |
 | **Groupings Net-Positive (Base / Steelman)** | `0/10` Base / `10/10` Steelman | **`0/10` Base / `10/10` Steelman** | `0/10` Base / `10/10` Steelman |
-| **Districtwide SpEd Cohort 5-Yr Impact (Base)** | `-3.09 mo` | **`-2.53 mo`** | `-2.06 mo` |
-| **Districtwide Low-Income / MV / ELL Impact (Base)** | `-1.02 mo` | **`-1.02 mo`** | `-1.09 mo` |
+| **Districtwide SpEd Cohort 5-Yr Impact (Base)** | `-3.05 mo` | **`-2.49 mo`** | `-2.02 mo` |
+| **Districtwide Low-Income / MV / ELL Impact (Base)** | `-0.92 mo` | **`-0.93 mo`** | `-1.00 mo` |
 | **Total 5-Year Net Fiscal Savings (10 Buildings Closed)** | `+\$36.65M` | **`+\$27.88M`** (`~\$5.58M/yr`) | `+\$19.11M` |
 
 ![Districtwide 10 Groupings Comparison](./assets/districtwide-10-groupings-comparison.png)
@@ -35,7 +35,7 @@ order: 6
 | **G06** | **Orca K–8 → MLK Jr. (K–5) & Mercer MS (6–8)** *(K–8 Split)* | `496` | `58% / 16% / 28% / 36` | **`-2.08`** | `+1.46` | `0.0%` | `-2.67` | **`-3.00`** | `0` | `+\$2.93M` |
 | **G10** | **Cedar Park (Opt) → James Baldwin** | `516` | `46% / 18% / 22% / 6` | **`-1.49`** | `+0.92` | `0.0%` | `-2.98` | **`-2.10`** | `0` | `+\$2.86M` |
 | **G03** | **Sacajawea → John Rogers** | `504` | `45% / 27% / 20% / 39` | **`-1.39`** | `+0.74` | `0.0%` | **`-3.62`** | `-1.39` | `0` | `+\$2.90M` |
-| **G01** | **John Hay → QAE (Opt/PBL)** *(Unprotected)* | `402` | `21% / 21% / 10% / 11` | **`-1.35`** | **`+2.29`** | `0.3%` | `-2.79` | `-0.22` | **`1`** | `+\$2.62M` |
+| **G01** | **QAE (Opt/PBL) → John Hay** *(Dec 16 Proposal)* | `402` | `21% / 21% / 10% / 11` | **`-0.98`** | **`+2.33`** | `2.1%` | `-2.33` | `-1.60` | **`1`** | `+\$2.62M` |
 | **G07** | **Decatur (Opt/AL) → View Ridge** | `487` | `8% / 16% / 5% / 4` | **`-1.32`** | `+0.37` | `0.0%` | `-2.80` | **`-2.50`** | `0` | `+\$2.96M` |
 | **G05** | **Stevens → Montlake** | `338` | `20% / 25% / 6% / 14` | **`-0.89`** | `+1.52` | `0.7%` | `-2.83` | `-0.89` | **`2`** | `+\$3.47M` |
 | **G04** | **Rainier View → Rising Star** | `500` | `64% / 19% / 36% / 38` | **`-0.78`** | `+1.31` | `0.8%` | `-2.17` | `-0.78` | `0` | `+\$2.91M` |
@@ -59,7 +59,7 @@ order: 6
    - Just like John Hay (`30%` Low-Income, `24%` SpEd) vs. QAE (`10%` LI, `18%` SpEd), **G05 (Stevens `36%` SpEd / `34%` LI vs. Montlake `17%` SpEd / `11%` LI)** and **G09 (Sand Point `61%` LI / `33%` Math vs. Laurelhurst `31%` LI / `61%` Math)** pair a higher-needs smaller school with a more affluent neighbor—creating acute equity risk whenever the smaller building closes.
    - Meanwhile, **G03 (Sacajawea / John Rogers: `39` McKinney-Vento, `27%` SpEd)** and **G04 (Rainier View / Rising Star: `38` McKinney-Vento, `36%` ELL, `64%` Low-Income)** carry heavy concentrated wraparound needs.
 4. **Why QAE + John Hay Has the Highest Steelman Upside (`+2.29 mo`)—Yet Still Fails Base:**
-   - Because John Hay (`5` splits) and QAE (`4` singletons + `2` splits) have the highest verified combined split + singleton exposure in the district, G01 actually has the **largest theoretical upside** (`+2.29 to +2.38 mo`) if Superintendent Shuldiner's optimistic assumptions were true—yet even here, base causal literature still predicts **`-1.35 mo` unprotected / `-0.57 to -0.75 mo` protected**.
+   - Because John Hay (`5` splits) and QAE (`4` singletons + `2` splits) have the highest verified combined split + singleton exposure in the district, G01 actually has the **largest theoretical upside** (`+2.29 to +2.38 mo`) if Superintendent Shuldiner's optimistic assumptions were true—yet even here, base causal literature still predicts **`-1.09 mo` unprotected / `-0.57 mo` protected at John Hay** (`-1.35 / -0.75 mo` at QAE).
 
 ---
 

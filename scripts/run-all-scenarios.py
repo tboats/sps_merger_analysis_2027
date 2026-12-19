@@ -46,7 +46,7 @@ def pick_district_receiving_school(grouping: dict[str, Any]) -> tuple[dict[str, 
     gid = grouping["grouping_id"]
     schools = grouping["schools"]
     if gid == 1:
-        recv = next(s for s in schools if "Queen Anne" in s["ospi_name"])
+        recv = next(s for s in schools if "John Hay" in s["ospi_name"])
         disp = [s for s in schools if s is not recv]
         return recv, disp
     if gid == 6:

@@ -59,10 +59,10 @@ Instead of arguing solely over point estimates, our break-even solver (`scripts/
 If the Seattle School Board votes to merge QAE and John Hay in February/March 2027, the math identifies **five non-negotiable written commitments** needed to move the merger close to academic break-even and prevent severe narrow-group harm:
 
 1. **3-Year WSS Override Floor:** Lock in `0` split classrooms, `0.5+ FTE` Assistant Principal, `1.0+ FTE` Librarian, and `1.0 FTE` Music through at least **2029–30 (Years 1–3)** regardless of enrollment dips up to `15%`.
-2. **Pre-Funded Capital Completion Before Opening:** If SPS insists on the QAE building, require fully funded, completed buildout of commercial kitchen capacity, lunchroom expansion (eliminating pre-11 AM waves), SPP+ preschool restrooms, sensory rooms, and on-site laundry/showers *prior* to Day 1—or house the merged school at John Hay.
-3. **Written SEA Memorandum of Agreement (MOA) for PBL:** Guarantee ≥85% PBL-trained teacher retention and PBL curriculum governance past Year 1, exempting core PBL positions from standard SEA seniority displacement.
+2. **Targeted John Hay Refresh + Reuse of Vacated QAE Campus:** Under the Dec 16 `QAE → John Hay` proposal, fund the `~\$1.1M` HVAC/accessibility/classroom refresh at John Hay before Day 1 while preserving its 175-seat lunchroom, scratch kitchen, SPP+ rooms, sensory rooms, and laundry/showers (and consider leasing vacated QAE space for childcare/community use).
+3. **Written SEA Memorandum of Agreement (MOA) for PBL:** Guarantee `≥90%` PBL-trained teacher retention and PBL curriculum governance past Year 1, exempting core PBL positions from standard SEA seniority displacement and natural non-backfill drift.
 4. **SpEd Cohort-Size Offset Package:** Fund additional co-teaching / instructional assistant FTE scaled directly to grade-cohort expansion to counter the Gershenson & Langbein (2015) SpEd drag.
-5. **Expanded On-Site Licensed Childcare Contract:** Secure DCYF-licensed space for `+40 to +55` additional before/after-school seats before enrollment open-choice deadlines (spring 2027) to prevent working-parent attrition from triggering the `8.5%` Year 2 split-class cliff.
+5. **Expanded On-Site Licensed Childcare Contract:** Secure DCYF-licensed space for `+31 to +43` additional before/after-school seats at John Hay (or `+40 to +55` across QAE/John Hay) before open-enrollment priority deadlines (spring 2027) to prevent working-parent attrition from triggering the `8.5%` Year 2 split-class cliff.
 
 ---
 

@@ -9,7 +9,7 @@ An independent, open-source **Dual-Ledger Quantitative Impact Model** evaluating
 ## Core Questions Tested
 
 1. **Superintendent's Educational Rationale:** Does eliminating split-grade classrooms and "singleton" grades (one teacher per grade) yield net-positive student achievement (measured in standardized math/reading test-score **standard deviations `SD/year`** and **months of learning**) once closure displacement, school-size effects, and program dilution are included?
-2. **Skeptic's Audit:** Exactly which negative assumptions drive the base estimate, how strong is the empirical evidence behind each one, and under what assumptions does **Merge at QAE** flip net-positive?
+2. **Skeptic's Audit:** Exactly which negative assumptions drive the base estimate, how strong is the empirical evidence behind each one, and under what assumptions does **QAE → John Hay** (Superintendent Shuldiner's Dec 16 proposal) flip net-positive?
 3. **Narrow-Group Equity & Operational Reality:** How do outcomes diverge across **5 narrow cohorts** (Displaced Gen-Ed, Receiving Gen-Ed, Option/PBL & K–8, Special Education/IEP, and Low-Income/McKinney-Vento/ELL), and what happens to per-pupil specialist ratios, WSS Year 2 attrition cliffs, cafeteria lunch waves, outdoor play space, childcare capacity, and 5-year net fiscal savings?
 
 ---
@@ -18,11 +18,11 @@ An independent, open-source **Dual-Ledger Quantitative Impact Model** evaluating
 
 | Scenario | Academic Net (Base) | Monte Carlo `P10`–`P90` | Steelmanned Ceiling | SpEd Cohort | Low-Inc / MV / ELL | 5-Yr Net Fiscal (Vacant / With Lease) |
 | :-- | :--: | :--: | :--: | :--: | :--: | :--: |
-| **Merge at QAE (Unprotected)** | **`-1.35 mo`** | `-2.04` to `-0.69 mo` | `+2.29 mo` | `-2.79 mo` | `-1.81 mo` | `+\$2.62M` / **`+\$3.62M`** |
-| **Merge at QAE (Protected PBL/Wraparound)** | **`-0.75 mo`** | `-1.35` to `-0.09 mo` | `+2.34 mo` | `-2.79 mo` | `-0.88 mo` | `+\$2.62M` / **`+\$3.62M`** |
-| **Merge at QAE (Skeptic's Smooth Transition + WSS Floor)** | **`+0.66 mo`** | — | `+2.59 mo` | `+0.71 mo` | `+0.63 mo` | `+\$2.62M` / **`+\$3.62M`** |
-| **Merge at John Hay (Protected PBL)** | **`-0.57 mo`** | `-1.11` to `+0.06 mo` | `+2.38 mo` | `-2.33 mo` | **`+0.21 mo`** | `+\$3.32M` / **`+\$4.32M`** |
-| **Districtwide Aggregate (10 Groupings / 21 Schools)** | **`-1.12 mo`** (`0/10` +) | `-1.58` to `-0.67 mo` | `+1.17 mo` (`10/10` +) | `-2.53 mo` | `-1.02 mo` | `+\$27.88M` / **`+\$37.88M`** |
+| **QAE → John Hay (Dec 16 Proposal, Unprotected)** | **`-1.09 mo`** | `-1.73` to `-0.44 mo` | `+2.32 mo` | `-2.33 mo` | **`+0.21 mo`** | `+\$3.32M` / **`+\$4.32M`** |
+| **QAE → John Hay (Dec 16 Proposal, Protected PBL MOA)** | **`-0.57 mo`** | `-1.11` to `+0.06 mo` | `+2.38 mo` | `-2.33 mo` | **`+0.21 mo`** | `+\$3.32M` / **`+\$4.32M`** |
+| **QAE → John Hay (Skeptic's Smooth Transition + WSS Floor)** | **`+0.70 mo`** | — | `+2.63 mo` | `+0.83 mo` | `+0.92 mo` | `+\$3.32M` / **`+\$4.32M`** |
+| **John Hay → QAE (Alternate Site, Protected PBL)** | **`-0.75 mo`** | `-1.35` to `-0.09 mo` | `+2.34 mo` | `-2.79 mo` | `-0.88 mo` | `+\$2.62M` / **`+\$3.62M`** |
+| **Districtwide Aggregate (10 Groupings / 21 Schools)** | **`-1.08 mo`** (`0/10` +) | `-1.54` to `-0.63 mo` | `+1.17 mo` (`10/10` +) | `-2.49 mo` | `-0.93 mo` | `+\$27.88M` / **`+\$37.88M`** |
 
 ---
 

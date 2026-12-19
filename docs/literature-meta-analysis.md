@@ -98,22 +98,22 @@ Standardized math and reading scores do not capture several real organizational 
 
 ## 4. Why the Arithmetic Favors Caution
 
-Look at the fundamental asymmetry in **exposure vs. timing**:
+Look at the fundamental asymmetry in **exposure vs. timing** for the Dec 16 `QAE → John Hay` proposal (`10%` attrition, unprotected):
 
-| Effect Direction | Who Receives It? | Base 5-Yr Magnitude (QAE+JH, 10% Attr.) |
+| Effect Direction | Who Receives It? | Base 5-Yr Magnitude (QAE → John Hay, 10% Attr.) |
 | :-- | :-- | :--: |
 | **+ Split Elimination** | Only `40.1%` of students (loses `14.3%` in Yr 2+ when splits return) | `+0.062 SD` (`+0.69 mo`) |
 | **+ Anti-Singleton PLCs** | Only `30.8%` of students (ramped over Years 1–3) | `+0.030 SD` (`+0.34 mo`) |
 | **Subtotal Gross Gains** | | **`+0.093 SD` (`+1.03 mo`)** |
-| **− Closure Displacement** | `53.7%` displaced (if John Hay closes), boosted by SpEd/LI vulnerability | `-0.099 SD` (`-1.09 mo`) |
-| **− Receiving Spillover** | `46.3%` receiving campus (Years 1–2) | `-0.015 SD` (`-0.17 mo`) |
+| **− Closure Displacement** | `46.3%` displaced (QAE moving to John Hay), boosted by SpEd/LI vulnerability | `-0.080 SD` (`-0.89 mo`) |
+| **− Option PBL Dilution** | `46.3%` QAE PBL cohort × `(1 - 0.45)` unprotected dilution | `-0.052 SD` (`-0.57 mo`) |
 | **− SpEd Cohort-Size Drag** | `21.2%` SpEd cohort × `+27.8` grade-cohort expansion | `-0.042 SD` (`-0.46 mo`) |
-| **− Option PBL Dilution** | `46.3%` QAE PBL cohort × `(1 - 0.55)` unprotected dilution | `-0.042 SD` (`-0.47 mo`) |
-| **− Wraparound Disruption** | Displaced John Hay low-income / McKinney-Vento / SPP+ families | `-0.016 SD` (`-0.18 mo`) |
-| **Subtotal Countervailing Harms** | | **`-0.214 SD` (`-2.38 mo`)** |
-| **Net 5-Year Impact (Unprotected at QAE)** | All 402 modeled K–5 students | **`-0.121 SD` (`-1.35 mo`)** |
+| **− Receiving Spillover** | `53.7%` receiving John Hay campus (Years 1–2) | `-0.017 SD` (`-0.19 mo`) |
+| **− Wraparound Disruption** | Preserved at John Hay (SPP+, sensory, laundry/showers intact) | `0.000 SD` (`0.00 mo`) |
+| **Subtotal Countervailing Harms** | | **`-0.191 SD` (`-2.12 mo`)** |
+| **Net 5-Year Impact (Unprotected at John Hay)** | All 402 modeled K–5 students | **`-0.098 SD` (`-1.09 mo`)** |
 
-Even before adding operational harms (cafeteria waves, recess crowding, childcare loss), **displacement shock alone (`-0.099 SD`) completely offsets the entire 5-year combined benefit of eliminating both split classrooms and singleton grades (`+0.093 SD`)** under base causal literature.
+Even before adding operational harms (childcare deficit, Year 2 Librarian drop), **displacement shock (`-0.080 SD`) plus unprotected PBL dilution (`-0.052 SD`) exceed the entire 5-year combined benefit of eliminating both split classrooms and singleton grades (`+0.093 SD`)** under base causal literature.
 
 ---
 
