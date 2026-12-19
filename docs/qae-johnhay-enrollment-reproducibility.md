@@ -17,6 +17,7 @@ This runs, in order:
 2. `scripts/build_k5_timeseries_1990_2026.py` → `data/qae_johnhay_sps_k5_enrollment_1990_2026.csv`
 3. `scripts/plot_k5_timeseries_1990_2026.py` → `docs/assets/qae_johnhay_sps_k5_enrollment_1990_2026.png`
 4. `scripts/build_and_plot_by_grade.py` → `data/qae_johnhay_by_grade_2014_2025.csv` & `docs/assets/qae_johnhay_by_grade_2014_2025.png`
+5. `scripts/plot_classroom_regimes.py` → `docs/assets/qae_johnhay_classroom_regimes_2014_2026.png` (WSS-implied classroom-regime heatmap + Dec 2026 actual handout anchor)
 
 Frozen snapshot CSVs are committed under `data/` so anyone can diff a fresh live pull against the 2026-12-19 snapshot (OSPI occasionally revises historic counts).
 
