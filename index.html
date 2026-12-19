@@ -215,6 +215,44 @@
         </div>
       </div>
 
+      <div class="explorer-panel" style="margin-top:1.35rem;border-color:#0d7a6f;">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+          <div>
+            <div style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--pnw-teal);">Interactive Cliff Visualizer</div>
+            <h3 style="margin:0.15rem 0 0;font-size:1.12rem;">Drag to See When Split Classes &amp; the Assistant Principal Disappear</h3>
+          </div>
+          <div id="cliff-slider-readout" style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);">10% (~1 in 10 families · 40 students)</div>
+        </div>
+
+        <div style="position:relative;padding:0.25rem 0 1.45rem;">
+          <input id="cliff-slider" type="range" min="0" max="20" step="0.5" value="10" style="width:100%;accent-color:#0d7a6f;cursor:pointer;height:8px;" />
+          <div style="position:relative;height:18px;margin-top:0.25rem;font-size:0.72rem;color:var(--ink-soft);">
+            <span style="position:absolute;left:0%;">0%</span>
+            <span style="position:absolute;left:35%;transform:translateX(-50%);color:#b45309;font-weight:700;">7.0% · 1 in 14 (AP lost)</span>
+            <span style="position:absolute;left:42.5%;transform:translateX(-50%);color:#b91c1c;font-weight:700;top:14px;">8.5% · 1 in 12 (1 split back)</span>
+            <span style="position:absolute;left:85%;transform:translateX(-50%);color:#991b1b;font-weight:700;">17% · 1 in 6 (2 splits)</span>
+            <span style="position:absolute;right:0%;">20% (1 in 5)</span>
+          </div>
+        </div>
+
+        <div id="cliff-svg-wrap" style="margin-top:0.35rem;"></div>
+
+        <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);margin-bottom:0.45rem;">
+            Budget Reality Check: Annual Savings vs. SPS ~$100M Structural Deficit
+          </div>
+          <svg viewBox="0 0 720 74" width="100%" style="display:block;max-width:100%;height:auto;" aria-label="Annual savings vs SPS $100M budget gap">
+            <rect x="0" y="16" width="720" height="22" rx="6" fill="#e2e8f0" />
+            <rect x="0" y="16" width="54.7" height="22" rx="4" fill="#0d7a6f" />
+            <rect x="0" y="16" width="6.2" height="22" rx="2" fill="#0f172a" />
+            <text x="0" y="11" font-size="11" font-weight="700" fill="#0f172a">~$100M Annual SPS Budget Gap (Full Bar)</text>
+            <text x="64" y="31" font-size="11" font-weight="700" fill="#0f5132">All 10 Mergers: ~$5.6M–$7.6M/yr (~6–9% of gap)</text>
+            <line x1="3" y1="38" x2="3" y2="54" stroke="#0f172a" stroke-width="1.5" />
+            <text x="10" y="61" font-size="11" font-weight="700" fill="#0f172a">QAE → John Hay alone: ~$0.66M–$0.86M/yr (&lt;1% of gap) — "Real money, not a budget solution"</text>
+          </svg>
+        </div>
+      </div>
+
       <div class="figure-card">
         <img src="assets/year2-attrition-cliff-sensitivity.png" alt="Year 2 Attrition Cliff and 5-Year Fiscal Savings" onclick="openLightbox(this.src)" />
         <div class="figure-caption">
@@ -650,6 +688,63 @@
         renderExplorer();
       });
     });
+
+    function renderCliffVisualizer(pct) {
+      const a = pct / 100.0;
+      const e0 = 402;
+      const leaving = Math.round(e0 * a);
+      const remaining = e0 - leaving;
+      const oneIn = pct > 0.2 ? ("~1 in " + Math.max(1, Math.round(100 / pct)) + " families") : "No families leaving";
+      document.getElementById("cliff-slider-readout").textContent = `${pct.toFixed(pct % 1 === 0 ? 0 : 1)}% (${oneIn} · ${leaving} of ${e0} K–5 students)`;
+
+      const apFte = remaining >= 374 ? 0.5 : 0.0;
+      const splits = remaining >= 368 ? 0 : (remaining >= 335 ? 1 : 2);
+      const fillRatio = Math.max(0.05, Math.min(1, remaining / e0));
+      const barColor = splits === 0 ? (apFte > 0 ? "#0d7a6f" : "#d97706") : "#b91c1c";
+      const statusTitle = splits === 0
+        ? (apFte > 0 ? "Status: Zero splits AND 0.5 FTE Assistant Principal preserved" : "Warning: Assistant Principal dropped to 0.0 FTE (borderline for splits)")
+        : `Cliff Crossed: ${splits} split-grade classroom${splits > 1 ? "s" : ""} RETURN in Year 2 (AP = 0.0 FTE)`;
+
+      const rooms = [
+        { lbl: "K", split: false }, { lbl: "1st", split: false },
+        { lbl: "2nd", split: splits >= 1 }, { lbl: "3rd", split: splits >= 1 },
+        { lbl: "4th", split: splits >= 2 }, { lbl: "5th", split: splits >= 2 }
+      ];
+      const roomBoxes = rooms.map((r, i) => {
+        const x = 14 + i * 116;
+        const fill = r.split ? "#fee2e2" : "#ecfdf5";
+        const stroke = r.split ? "#b91c1c" : "#0d7a6f";
+        const tColor = r.split ? "#991b1b" : "#065f46";
+        const sub = r.split ? "SPLIT PRESSURE" : "Single-grade";
+        return `<rect x="${x}" y="68" width="106" height="44" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.6" />
+                <text x="${x + 53}" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="${tColor}">${r.lbl} Grade</text>
+                <text x="${x + 53}" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="${tColor}">${sub}</text>`;
+      }).join("");
+
+      const apBadgeFill = apFte > 0 ? "#ecfdf5" : "#fef2f2";
+      const apBadgeStroke = apFte > 0 ? "#0d7a6f" : "#b91c1c";
+      const apBadgeText = apFte > 0 ? "Assistant Principal: 0.5 FTE" : "Assistant Principal: 0.0 FTE (CUT)";
+
+      document.getElementById("cliff-svg-wrap").innerHTML = `
+        <svg viewBox="0 0 720 124" width="100%" style="display:block;max-width:100%;height:auto;" role="img" aria-label="Interactive Year 2 enrollment and split classroom cliff">
+          <text x="14" y="18" font-size="12.5" font-weight="700" fill="${barColor}">${statusTitle}</text>
+          <rect x="506" y="3" width="200" height="22" rx="11" fill="${apBadgeFill}" stroke="${apBadgeStroke}" stroke-width="1.2" />
+          <text x="606" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="${apBadgeStroke}">${apBadgeText}</text>
+          <rect x="14" y="32" width="692" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+          <rect x="14" y="32" width="${(692 * fillRatio).toFixed(1)}" height="22" rx="6" fill="${barColor}" />
+          <line x1="${(14 + 692 * (374 / e0)).toFixed(1)}" y1="29" x2="${(14 + 692 * (374 / e0)).toFixed(1)}" y2="57" stroke="#b45309" stroke-width="2" stroke-dasharray="3,2" />
+          <line x1="${(14 + 692 * (368 / e0)).toFixed(1)}" y1="29" x2="${(14 + 692 * (368 / e0)).toFixed(1)}" y2="57" stroke="#b91c1c" stroke-width="2" />
+          <text x="24" y="47" font-size="11" font-weight="700" fill="#ffffff">${remaining} K–5 students remaining in Year 2 (Year 1 = 402)</text>
+          ${roomBoxes}
+        </svg>
+      `;
+    }
+
+    const cliffSlider = document.getElementById("cliff-slider");
+    if (cliffSlider) {
+      cliffSlider.addEventListener("input", e => renderCliffVisualizer(parseFloat(e.target.value)));
+      renderCliffVisualizer(parseFloat(cliffSlider.value));
+    }
 
     renderExplorer();
     renderLadder();
