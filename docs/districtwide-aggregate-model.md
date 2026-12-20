@@ -8,7 +8,9 @@ order: 6
 <!-- ⚠️ SOURCE-VERIFIED — Cross-referenced with data/model-outputs.json, data/sps-schools-21.json, and data/ospi-raw-2025-26.json on 2026-12-07 -->
 
 > **Version**: 0.1.0 | **Last reviewed**: 2026-12-07
-> **OSPI Provenance:** 21/21 schools matched live from 2025–26 OSPI Report Card Enrollment (`wvqy-yp3m`, `5,711` total students) and SBAC Assessment (`fusr-6kv7`). Districtwide modeling tracks all **`4,604` directly consolidated students** (excluding the `851` existing Mercer Middle School students who are not merging K–5 campuses, while explicitly tracking all `70` displaced Orca K–8 6th–8th graders).
+> **Dec. 16, 2026 Proposal Update:** Official proposal narrowed from the Oct. 2026 **10 groupings / 21 schools** modeled below to **9 closures / 11 receiving schools (20 unique schools)**—dropping **Decatur**, flipping **QAE → John Hay**, rerouting **Cedar Park → Olympic Hills** and **Sand Point → View Ridge**, and adding **South Shore K–8** for Orca Medically Fragile. Excluding Decatur and flipping QAE → John Hay adjusts 5-year net fiscal savings from **`+\$27.88M` (`+\$37.88M` w/ lease)** to **`~+\$25.76M` (`~+\$34.76M` w/ lease)**.
+>
+> **OSPI Provenance:** 21/21 Oct. 2026 baseline schools matched live from 2025–26 OSPI Report Card Enrollment (`wvqy-yp3m`, `5,711` total students) and SBAC Assessment (`fusr-6kv7`). Districtwide modeling tracks all **`4,604` directly consolidated students** (excluding the `851` existing Mercer Middle School students who are not merging K–5 campuses, while explicitly tracking all `70` displaced Orca K–8 6th–8th graders).
 
 ---
 

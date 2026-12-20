@@ -1,20 +1,23 @@
-# QAE → John Hay Merger: Board Decision Brief
+# Closing QAE Will Not Substantially Improve Student Outcomes
 
 **Prepared for:** Seattle School Board Directors · **Meeting:** January 9, 2027 · **Topic:** Proposed 2027–28 Merger of Queen Anne Elementary (QAE) into John Hay Elementary
 
-> **Core question:** The goal of merging QAE into John Hay is to eliminate split-grade classrooms and singleton grades—and to serve students better. **Under Washington's staffing formula and Queen Anne's own enrollment trends, does this merger actually keep splits gone past Year 1, and are supports sized for the 1 in 5 students with IEPs?**
+> [!IMPORTANT]
+> **BOTTOM LINE:** Families and board members can reasonably debate exact model assumptions, but **overall any positive academic effect from closing QAE is modest at best—and likely slightly negative**. Furthermore, **split-grade classrooms are likely to return** under modest Year 2 attrition—meaning this plan does **not** durably solve one of the merger's key criteria.
 
 ---
 
-## At a Glance: Why Year 2 Matters
+## Why This Matters: The Merger Plan's Own Criteria
 
-Both schools face real classroom-structure challenges today: on SPS's December 7 handout, **53% of John Hay students** are in split-grade classrooms and **67% of QAE students** are in singleton grades without a grade-level partner teacher. Combining the two campuses (`402` K–5 students total) fixes both issues in **Year 1 (`2027–28`)**.
+Both schools face real classroom-structure challenges today: on SPS's December 7 handout, **53% of John Hay students** are in split-grade classrooms and **67% of QAE students** are in singleton grades without a grade-level partner teacher. Combining both campuses (`402` K–5 students) eliminates both issues in **Year 1 (`2027–28`)**.
 
-The catch is **Year 2 (`2028–29`)**—when enrollment dips even modestly under the state staffing formula:
+The problem is what happens next—on **both** academic outcomes and split-grade durability:
+- **Academic outcomes:** The expected **upside** is modest at best—eliminating split-grade classes yields small early-grade gains and mostly null upper-grade effects ([Sims 2008](https://doi.org/10.1002/pam.20353); [Mariano & Kirby 2009](https://www.rand.org/pubs/working_papers/WR685.html)), while same-grade teacher teams help modestly when staff stay stable ([Jackson & Bruegmann 2009](https://doi.org/10.1257/app.1.4.85); [Ronfeldt et al. 2015](https://doi.org/10.3102/0002831215585562)). The **downside** falls unevenly: relocating students between comparable, non-failing schools creates measurable short-run transition costs unless they move to substantially higher-performing schools ([Kim 2024](https://edworkingpapers.com/sites/default/files/ai24-963.pdf); [Engberg et al. 2012](https://doi.org/10.1016/j.jue.2011.10.001); [Steinberg & MacDonald 2019](https://www.sciencedirect.com/science/article/pii/S0272775718302693)), and larger grade cohorts create added strain for students with learning disabilities ([Gershenson & Langbein 2015](https://doi.org/10.3102/0162373715576075)). *If the district projects a substantial academic improvement, it should publish that estimate.* ([See full quantified analysis & waterfall charts in Tab 2 →](./evidence-brief-qae-hay.md))
+- **Split-grade durability:** Under Washington's staffing formula and Queen Anne's own enrollment record, even modest enrollment loss puts split-grade classrooms back in play by **Year 2 (`2028–29`)**.
 
 | Key Metric (QAE + John Hay Combined, `402` K–5 Baseline) | What Happens | Data Source |
 | :--- | :--- | :--- |
-| **Last closure-announcement cycle (`2024–25`)** | **`−12.8%`** combined drop (`400 → 349`), **`8.1 percentage points`** worse than the prior year *(neighboring Frantz Coe grew `+0.3%`)* | WA OSPI `K–4 → 1–5` cohorts |
+| **Last [closure-announcement cycle](https://www.seattleschools.org/board-meetings/september-18-2024-regular-board-meeting/) (`2024–25`)** | **`−12.8%`** combined drop (`400 → 349`), **`8.1 percentage points`** worse than the prior year *(neighboring Frantz Coe grew `+0.3%`)* | WA OSPI `K–4 → 1–5` cohorts |
 | **Assistant Principal cliff (`7.0%` loss)** | Losing **`~28` students** drops John Hay's **half-time Assistant Principal** | SPS staffing formula |
 | **Split-grade return window (`~8.5–13%` loss)** | Losing **`~34–51` students** pushes the merged school back to **`1` room short** of single-grade classes | WA OSPI + calibrated model |
 | **Students with IEPs (`~21%` of school; `24%` at Hay)** | Grade cohorts roughly double (**`~33 → ~60+`**), straining IEP supports without added co-teaching or paraeducators | WA OSPI `2025–26` |
@@ -48,13 +51,11 @@ Because classrooms are staffed from **total grade-band ratios** rather than guar
 2. **Preserving QAE's Project-Based Learning (PBL) coherence.** Every student at QAE participates in schoolwide PBL. Transitioning teachers without written district support risks diluting that program through routine turnover—even though **district-led training, coaching, and curriculum continuity** sit squarely within executive authority.
 3. **Keeping Queen Anne families in Seattle Public Schools.** In peer-reviewed research on declining-enrollment consolidations, **moving students rarely leave the public system in large numbers**—neighboring **Bellevue School District actually grew `+2.3%` in K–5** after its 2023 consolidations—**but school-level switching spikes when families face an uncertain transition**. Clear Year 1–2 commitments keep families anchored in the merged school.
 
-*Note on academic research & local precedents:* Moving students between comparable, non-failing schools carries modest, uneven transition costs—mostly borne by relocating students and students with IEPs—rather than a large schoolwide test-score jump. Full peer-reviewed citations, waterfall breakdowns, and technical methods are in [Full Evidence & Appendices](./evidence-brief-qae-hay.md).
-
 ---
 
 ## Three Safeguards to Consider Before Voting
 
-These three commitments stay within district authority, protect the merger's core promise past Year 1, and directly address the operational risks flagged above:
+If the board proceeds despite modest upside and Year 2 split risk, these three commitments stay within district authority and address the plan's biggest gaps:
 
 | Safeguard | Specific Commitment | Why It Matters |
 | :--- | :--- | :--- |
@@ -66,4 +67,4 @@ These three commitments stay within district authority, protect the merger's cor
 
 ---
 
-*For peer-reviewed research, all-student waterfall charts, historical enrollment (1990–2026), and conversion methodology, see [Full Evidence & Appendices](./evidence-brief-qae-hay.md).*
+*For peer-reviewed research, all-student waterfall charts, historical enrollment (1990–2026), and conversion methodology, see [Tab 2: Full Evidence & Appendices](./evidence-brief-qae-hay.md).*

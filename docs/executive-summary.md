@@ -8,7 +8,7 @@ order: 1
 <!-- ⚠️ SOURCE-VERIFIED — Cross-referenced with data/model-outputs.json, data/sps-schools-21.json, data/literature-parameters.json, and data/wss-formulas.json on 2026-12-07 -->
 
 > **Version**: 0.3.0 | **Last reviewed**: 2026-12-17
-> **Scope**: Flagship deep-dive on **Queen Anne Elementary (QAE) + John Hay Elementary** (with **John Hay** as the proposed receiving campus per Superintendent Ben Shuldiner's **Dec 16, 2026** School Board remarks) paired with a districtwide aggregate model across all **10 proposed groupings (21 schools, 5,711 total OSPI 2025–26 students; 4,604 directly modeled)**.
+> **Scope**: Flagship deep-dive on **Queen Anne Elementary (QAE) + John Hay Elementary** (with **John Hay** as the proposed receiving campus per Superintendent Ben Shuldiner's **Dec 16, 2026** School Board remarks) paired with a districtwide aggregate model built on the Oct. 2026 **10-grouping baseline (21 schools; 5,711 OSPI 2025–26 students; 4,604 directly modeled)** *(note: the official **Dec. 16, 2026** proposal narrowed to **9 closures / 11 receiving schools**—Decatur dropped, Cedar Park → Olympic Hills, Sand Point → View Ridge, South Shore K–8 added)*.
 
 ---
 
@@ -27,13 +27,13 @@ Before interpreting any chart or table, three core terms govern our entire model
 - **Superintendent Q&A & Dec 16 School Board Proposal Updates (v0.3.0):**
   1. **Dec 16 Board Proposal — QAE → John Hay:** Reversing the earlier QAE facility lean, Superintendent Shuldiner proposed merging **QAE into John Hay** in his Dec 16 remarks to the School Board. `Merge at John Hay` is now our primary reference scenario (with `Merge at QAE` retained for comparison).
   2. **No Teacher Layoffs (`8–10%/yr` Natural Attrition):** Excess positions will be absorbed via non-backfill rather than immediate layoffs—lowering abrupt staff trauma, though passive drift remains possible over 2–3 years without a written MOA protecting QAE's PBL program.
-  3. **No Building Sales (Community / Library Leasing):** Retaining and leasing vacated buildings starting Year 2 (`~\$250K/yr` est. lease revenue) offsets most of the `\$300K/yr` holding cost, raising 5-year net fiscal savings to **`+\$4.32M` at John Hay** (`+\$3.62M` at QAE) and **`+\$37.88M` districtwide**.
+  3. **No Building Sales (Community / Library Leasing):** Retaining and leasing vacated buildings starting Year 2 (`~\$250K/yr` est. lease revenue) offsets most of the `\$300K/yr` holding cost, raising 5-year net fiscal savings to **`+\$4.32M` at John Hay** (`+\$3.62M` at QAE) and **`~+\$34.76M` under the official 9-closure plan** (`+\$37.88M` Oct. 2026 10-grouping baseline).
 
 ---
 
 ## 1. The Bottom Line
 
-Superintendent Ben Shuldiner has framed Seattle Public Schools' (SPS) proposal to consolidate 21 schools into 10 groupings around **educational outcomes**—specifically eliminating split-grade classrooms and "singleton" grades (one teacher per grade)—rather than budget balancing.
+Superintendent Ben Shuldiner has framed Seattle Public Schools' (SPS) proposal (**9 closures / 11 receiving schools** as of Dec. 16, 2026; Oct. 2026 baseline modeled 10 groupings / 21 schools) around **educational outcomes**—specifically eliminating split-grade classrooms and "singleton" grades (one teacher per grade)—rather than budget balancing.
 
 When we test this thesis using a **Dual-Ledger Quantitative Model** grounded in peer-reviewed causal education literature and live 2025–26 OSPI Report Card + SPS Weighted Staffing Standards (WSS) data, three decisive conclusions emerge:
 
@@ -48,7 +48,7 @@ When we test this thesis using a **Dual-Ledger Quantitative Model** grounded in 
    - **Low-Income, McKinney-Vento & ELL families** experience a **2.02-month equity swing** depending on site choice in Queen Anne: **`-1.81 months`** if John Hay closes (displacing `3x` higher low-income/ELL shares, `9` unhoused students, `29` Pre-K SPP+ children, and on-site laundry/showers) vs. **`+0.21 months`** if the merged school is housed at John Hay.
    - **Option & K–8 Dissolution Hotspots:** Dissolving **Orca K–8** into MLK Jr. (K–5) + Mercer MS (6–8) produces the steepest districtwide harm (**`-2.08 months`** overall; **`-3.00 months`** for Orca K–8 students due to Schwerdt & West's `-0.14 SD` middle-school transition drop). Merging **Licton Springs K–8** (`56%` SpEd!) into 593-student Salmon Bay K–8 creates an extreme SpEd cohort-size shock.
 3. **The fiscal return is clearly positive—which is the structural reality behind the mergers—but the WSS "Year 2 Cliff" quickly erodes the promised educational benefits.**
-   - Even after Year 1 duplicate staffing (`\$850K`), capital retrofits (`\$1.1M–\$1.8M`), vacated holding costs (`\$300K/yr`), and `10%` attrition, the 10 mergers yield **`\$27.88M` (vacant)** to **`\$37.88M` (with community/library leases)** in 5-year net fiscal savings (`\$2.62M–\$3.62M` at QAE; `\$3.32M–\$4.32M` at John Hay).
+   - Even after Year 1 duplicate staffing (`\$850K`), capital retrofits (`\$1.1M–\$1.8M`), vacated holding costs (`\$300K/yr`), and `10%` attrition, the Oct. 2026 10-grouping baseline yields **`\$27.88M` (vacant)** to **`\$37.88M` (with leases)**—adjusted to **`~\$25.76M` / `~\$34.76M`** for the official Dec. 16 **9-closure** plan (dropping Decatur, flipping QAE → John Hay)— (`\$2.62M–\$3.62M` at QAE; `\$3.32M–\$4.32M` at John Hay).
    - However, under SPS's own WSS formulas, **just `7.0%` attrition** eliminates QAE/John Hay's `0.5 FTE` Assistant Principal in Year 2, and **just `8.5%` attrition** (less than half of SPS's historical `20%` closure attrition) **re-introduces split-grade classrooms in Year 2**, undoing the very rationale for merging.
 
 ![QAE + John Hay 5-Year Cumulative Academic Trajectory](./assets/qae-john-hay-academic-trajectories.png)

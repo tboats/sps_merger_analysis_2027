@@ -14,7 +14,7 @@ order: 2
 
 ## 1. Executive Context & District Timeline
 
-In late October 2026, Seattle Public Schools (SPS) Superintendent Ben Shuldiner announced a proposal to evaluate merging **21 elementary and K–8/middle schools across 10 groupings**, targeting implementation in **September 2027 (2027–28 school year)**.
+In late October 2026, Seattle Public Schools (SPS) Superintendent Ben Shuldiner floated evaluating **21 schools across 10 groupings**. On **December 16, 2026**, the official proposal narrowed to **9 closures / 11 receiving schools (20 unique schools)** targeting **September 2027 (2027–28)**—dropping **Decatur**, flipping **QAE → John Hay**, rerouting **Cedar Park → Olympic Hills** and **Sand Point → View Ridge**, and adding **South Shore K–8** for Orca Medically Fragile.
 
 - **Enrollment & Structural Context:** Districtwide enrollment has fallen below 50,000 students (down from ~56,000 pre-pandemic), leaving many small elementary schools with split-grade classrooms and "singleton" grades (one teacher per grade). SPS adopted a \$1.34 billion General Fund budget for 2026–27 after ~\$50 million in cuts to close an ~\$87 million deficit, with structural deficits projected through 2028–29.
 - **Superintendent's Stated Rationale:** Unlike the withdrawn 2024 closure proposal (originally up to 21 closures for ~\$31.5M in projected savings), Superintendent Shuldiner frames these consolidations primarily around **educational outcomes** — specifically eliminating split-grade classrooms and singleton grades, improving teacher collaboration, and pooling specialist staff.
@@ -26,7 +26,7 @@ In late October 2026, Seattle Public Schools (SPS) Superintendent Ben Shuldiner 
 
 ---
 
-## 2. Proposed Merger Groupings (21 Schools → 10 Configurations)
+## 2. Oct. 2026 Baseline Groupings (21 Schools → 10 Configurations; Official Dec. 16 Plan: 9 Closures / 11 Receiving)
 
 | # | Proposed Grouping | Region | Grade Band | Option / K–8 / Special Program Flag |
 | :--: | :-- | :-- | :--: | :-- |
@@ -75,7 +75,7 @@ Compiled from the December 7, 2026 SPS meeting handouts and Seattle's Child repo
 
 Locked via `/grill-me` alignment (implemented in Phases 1–4 of the Detail Plan):
 
-1. **Two-Tier Scope:** Flagship deep-dive on **QAE + John Hay** (`Status Quo` vs. `Merge at QAE` vs. `Merge at John Hay` across `0%–20%` attrition) + **Districtwide Aggregate Model** across all 10 groupings (21 schools).
+1. **Two-Tier Scope:** Flagship deep-dive on **QAE + John Hay** (`Status Quo` vs. `Merge at QAE` vs. `Merge at John Hay` across `0%–20%` attrition) + **Districtwide Aggregate Model** based on the Oct. 2026 10-grouping baseline (21 schools; official Dec. 16 plan is **9 closures / 11 receiving schools**).
 2. **Ledger A — Academic Outcomes (SD & Months of Learning, Years 1–5):**
    - Synthesizes peer-reviewed causal literature across split/multigrade classes (Veenman 1995/1996; Mason & Burns 1996; Sims 2008; Mariano & Kirby 2009; Checchi & De Paola 2018), teacher collaboration/PLCs (Jackson & Bruegmann 2009; Ronfeldt et al. 2015), school closure/displacement & receiving-school spillovers (Engberg et al. 2012; Brummet 2014; Gordon et al. 2018; Bifulco & Schwegman 2020), elementary school size (Gershenson & Langbein 2015), and K–8 transitions (Schwerdt & West 2013).
    - Evaluates **Steelmanned Upper-Bound**, **Base Central Estimate**, and **10,000-draw Monte Carlo Uncertainty Bands (`P10`/`P50`/`P90`)**.
