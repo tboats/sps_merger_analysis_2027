@@ -20,6 +20,7 @@ This runs, in order:
 5. `scripts/plot_classroom_regimes.py` → `docs/assets/qae_johnhay_classroom_regimes_2014_2026.png` (WSS-implied classroom-regime heatmap + Dec 2026 actual handout anchor)
 6. `scripts/cohort_survival_projections.py` → `data/qae_johnhay_projections_2026_2031.csv`, `data/qae_johnhay_projection_grades_2026_2031.csv`, `data/qae_johnhay_cohort_params.json`, & `docs/assets/qae_johnhay_projections_2026_2031.png` (grade-by-grade cohort-survival + WA DOH King County birth-to-K projection model)
 7. `scripts/compare_with_flo_forecasts.py` → `data/sps_flo_2024_forecasts.csv` & `docs/assets/qae_johnhay_vs_flo_forecasts.png` (comparison vs. official SPS / FLO Analytics April 2024 Tables A-1 to A-4)
+8. `scripts/analyze_option_vs_nbhd.py` → `data/sps_option_vs_nbhd_2022_2025.csv` & `docs/assets/qae_johnhay_option_closure_infographic.png` (Option vs. Neighborhood closure-threat test, K-class decomposition & grade-by-grade HCC analysis across 72 SPS schools)
 
 Frozen snapshot CSVs are committed under `data/` so anyone can diff a fresh live pull against the 2026-12-19 snapshot (OSPI occasionally revises historic counts).
 
